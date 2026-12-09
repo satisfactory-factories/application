@@ -173,3 +173,18 @@ export const solveProductLoop = (factory: Factory, product: FactoryItem): Map<Fa
   }
   return result
 }
+
+/**
+ * The other lines a Satisfy or Trim on `product` would change, with the Qty each would get, so
+ * the button can say it fixes a chain and name the rest of it. Lines whose Qty would not move are
+ * left out. Empty for a line not in a ring.
+ */
+export const loopChainPartners = (factory: Factory, product: FactoryItem): { line: FactoryItem, amount: number }[] => {
+  const solved = solveProductLoop(factory, product)
+  if (!solved?.has(product)) {
+    return []
+  }
+  return [...solved.entries()]
+    .filter(([line, amount]) => line !== product && Math.abs(line.amount - amount) >= 0.001)
+    .map(([line, amount]) => ({ line, amount }))
+}

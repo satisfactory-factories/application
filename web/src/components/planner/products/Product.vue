@@ -124,27 +124,51 @@
           <i class="fas fa-layer-group mr-1" />Groups make {{ formatNumber(asBuiltOutput(product) ?? 0) }}/min<i class="fas fa-info-circle ml-1" />
         </v-chip>
       </tooltip>
-      <v-btn
+      <!-- In a chain (lines feeding each other, like Recycled Plastic and Recycled Rubber) one press
+           sets every line in it, so the button says "chain" and names the other lines underneath. -->
+      <div
         v-show="shouldShowFix(product, factory) == 'deficit'"
-        class="rounded align-self-center"
-        color="green"
-        prepend-icon="fas fa-arrow-up"
-        @click="doFixProduct(product, factory)"
-      >Satisfy{{ fixTargetLabel(product, factory) }}</v-btn>
-      <tooltip
-        v-show="shouldShowFix(product, factory) == 'surplus'"
-        classes="align-self-center"
-        :disabled="!isImportShortfallTrim(product, factory)"
-        text="This factory imports this item as well as making it, so it only has to produce what the imports don't cover.<br>Trimming sets the quantity to that difference and leaves the imports alone."
+        class="d-flex flex-column align-center align-self-center"
       >
-        <v-btn
-          class="rounded"
-          color="yellow"
-          prepend-icon="fas fa-arrow-down"
-          size="default"
-          @click="doFixProduct(product, factory)"
-        >{{ trimLabel(product, factory) }}</v-btn>
-      </tooltip>
+        <tooltip :disabled="chainPartners(product, factory).length === 0" :text="chainTooltip(product, factory)">
+          <v-btn
+            class="rounded"
+            color="green"
+            prepend-icon="fas fa-arrow-up"
+            @click="doFixProduct(product, factory)"
+          >{{ chainPartners(product, factory).length ? 'Satisfy chain' : `Satisfy${fixTargetLabel(product, factory)}` }}</v-btn>
+        </tooltip>
+        <div
+          v-if="chainPartners(product, factory).length"
+          :id="`${factory.id}-${product.id}-chain-caption`"
+          class="chain-caption text-caption"
+        >
+          <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+        </div>
+      </div>
+      <div
+        v-show="shouldShowFix(product, factory) == 'surplus'"
+        class="d-flex flex-column align-center align-self-center"
+      >
+        <tooltip
+          :disabled="!isImportShortfallTrim(product, factory) && chainPartners(product, factory).length === 0"
+          :text="chainPartners(product, factory).length ? chainTooltip(product, factory) : 'This factory imports this item as well as making it, so it only has to produce what the imports don\'t cover.<br>Trimming sets the quantity to that difference and leaves the imports alone.'"
+        >
+          <v-btn
+            class="rounded"
+            color="yellow"
+            prepend-icon="fas fa-arrow-down"
+            size="default"
+            @click="doFixProduct(product, factory)"
+          >{{ trimLabel(product, factory) }}</v-btn>
+        </tooltip>
+        <div
+          v-if="chainPartners(product, factory).length"
+          class="chain-caption text-caption"
+        >
+          <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+        </div>
+      </div>
       <v-chip v-if="shouldShowInternal(product, factory)" class="align-self-center sf-chip small green">
         <i class="fas fa-industry mr-1" />Internal
       </v-chip>
@@ -345,6 +369,7 @@
     toggleChecklistProductTree,
   } from '@/utils/factory-management/checklist'
   import { getPartDisplayName } from '@/utils/helpers'
+  import { loopChainPartners } from '@/utils/factory-management/product-loops'
   import { fixTargetSuffix, formatMw, formatNumber, formatNumberFully } from '@/utils/numberFormatter'
   import { getAsBuiltOutput } from '@/utils/factory-management/building-groups/as-built'
   import { Factory, FactoryItem, ItemType } from '@/interfaces/planner/FactoryInterface'
@@ -607,8 +632,28 @@
 
   // Named apart from a plain Trim when imports are what makes the target smaller.
   const trimLabel = (product: FactoryItem, factory: Factory): string =>
-    (isImportShortfallTrim(product, factory) ? 'Trim to import shortfall' : 'Trim') +
-    fixTargetLabel(product, factory)
+    chainPartners(product, factory).length
+      ? 'Trim chain'
+      : (isImportShortfallTrim(product, factory) ? 'Trim to import shortfall' : 'Trim') + fixTargetLabel(product, factory)
+
+  // The other lines a press would change when this line sits in a chain that feeds itself.
+  const chainPartners = (product: FactoryItem, factory: Factory) => loopChainPartners(factory, product)
+
+  // The chain's figures sit under the button, one per line, rather than on it, which would grow
+  // wide enough to push the row's chips off the card: this line's own target first, then the rest.
+  const chainCaption = (product: FactoryItem, factory: Factory): string[] => [
+    `${getPartDisplayName(product.id)} ${formatNumber(fixProductTarget(product, factory) ?? 0)}`,
+    ...chainPartners(product, factory).map(({ line, amount }) => `+ ${getPartDisplayName(line.id)} ${formatNumber(amount)}`),
+  ]
+
+  const chainTooltip = (product: FactoryItem, factory: Factory): string => {
+    const others = chainPartners(product, factory)
+      .map(({ line, amount }) => `<b>${getPartDisplayName(line.id)}</b> to ${formatNumber(amount)}/min`)
+      .join(' and ')
+    return `${getPartDisplayName(product.id)} and ${chainPartners(product, factory).map(({ line }) => getPartDisplayName(line.id)).join(' and ')} feed each other, ` +
+      'so changing one changes what the other needs.<br>' +
+      `This sets this line and ${others} in one go, so the whole chain comes out balanced.`
+  }
 
   const autocompletePartItemsGenerator = () => {
     const gameDataParts = getGameData().items.parts
@@ -706,5 +751,12 @@
       content: none;
     }
   }
+}
+.chain-caption {
+  line-height: 1.2;
+  margin-top: 2px;
+  opacity: 0.8;
+  text-align: center;
+  white-space: nowrap;
 }
 </style>

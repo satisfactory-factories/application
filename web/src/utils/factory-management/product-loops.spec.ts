@@ -3,7 +3,7 @@ import { Factory } from '@/interfaces/planner/FactoryInterface'
 import { calculateFactories, newFactory } from '@/utils/factory-management/factory'
 import { addProductToFactory, fixProduct, fixProductTarget, shouldShowFix } from '@/utils/factory-management/products'
 import { addInputToFactory } from '@/utils/factory-management/inputs'
-import { getProductLoop, solveProductLoop } from '@/utils/factory-management/product-loops'
+import { getProductLoop, loopChainPartners, solveProductLoop } from '@/utils/factory-management/product-loops'
 import { gameData } from '@/utils/gameData'
 
 vi.mock('@/utils/eventBus', () => ({
@@ -71,6 +71,10 @@ describe('product loops', () => {
       expect(fixProductTarget(loop.products[1], loop)).toBe(240)
     })
 
+    it('names the other line the press will change', () => {
+      expect(loopChainPartners(loop, loop.products[0]).map(({ line, amount }) => [line.id, amount])).toEqual([['Rubber', 240]])
+    })
+
     it('balances the ring in one press', () => {
       fixProduct(loop.products[0], loop)
       recalc()
@@ -80,6 +84,7 @@ describe('product loops', () => {
       expect(loop.parts.Rubber.satisfied).toBe(true)
       expect(shouldShowFix(loop.products[0], loop)).toBeNull()
       expect(shouldShowFix(loop.products[1], loop)).toBeNull()
+      expect(loopChainPartners(loop, loop.products[0])).toEqual([])
     })
 
     it('balances unequal outputs', () => {
