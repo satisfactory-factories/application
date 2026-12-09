@@ -124,26 +124,52 @@
           <i class="fas fa-layer-group mr-1" />Groups make {{ formatNumber(asBuiltOutput(product) ?? 0) }}/min<i class="fas fa-info-circle ml-1" />
         </v-chip>
       </tooltip>
-      <v-btn
+      <!-- In a chain (lines feeding each other, like Recycled Plastic and Recycled Rubber) one press
+           sets every line in it, so the button says "chain" and carries a darker panel beneath it,
+           joined on as one element, naming every line it sets. -->
+      <tooltip
         v-show="shouldShowFix(product, factory) == 'deficit'"
-        class="rounded align-self-center"
-        color="green"
-        prepend-icon="fas fa-arrow-up"
-        @click="doFixProduct(product, factory)"
-      >Satisfy{{ fixTargetLabel(product, factory) }}</v-btn>
+        classes="align-self-center"
+        :disabled="chainPartners(product, factory).length === 0"
+        :text="chainTooltip(product, factory)"
+      >
+        <div class="d-flex flex-column">
+          <v-btn
+            :class="chainPartners(product, factory).length ? 'chain-fix-button' : 'rounded'"
+            color="green"
+            prepend-icon="fas fa-arrow-up"
+            @click="doFixProduct(product, factory)"
+          >{{ chainPartners(product, factory).length ? 'Satisfy chain' : `Satisfy${fixTargetLabel(product, factory)}` }}</v-btn>
+          <div
+            v-if="chainPartners(product, factory).length"
+            :id="`${factory.id}-${product.id}-chain-caption`"
+            class="chain-fix-panel satisfy text-caption"
+          >
+            <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          </div>
+        </div>
+      </tooltip>
       <tooltip
         v-show="shouldShowFix(product, factory) == 'surplus'"
         classes="align-self-center"
-        :disabled="!isImportShortfallTrim(product, factory)"
-        text="This factory imports this item as well as making it, so it only has to produce what the imports don't cover.<br>Trimming sets the quantity to that difference and leaves the imports alone."
+        :disabled="!isImportShortfallTrim(product, factory) && chainPartners(product, factory).length === 0"
+        :text="chainPartners(product, factory).length ? chainTooltip(product, factory) : 'This factory imports this item as well as making it, so it only has to produce what the imports don\'t cover.<br>Trimming sets the quantity to that difference and leaves the imports alone.'"
       >
-        <v-btn
-          class="rounded"
-          color="yellow"
-          prepend-icon="fas fa-arrow-down"
-          size="default"
-          @click="doFixProduct(product, factory)"
-        >{{ trimLabel(product, factory) }}</v-btn>
+        <div class="d-flex flex-column">
+          <v-btn
+            :class="chainPartners(product, factory).length ? 'chain-fix-button' : 'rounded'"
+            color="yellow"
+            prepend-icon="fas fa-arrow-down"
+            size="default"
+            @click="doFixProduct(product, factory)"
+          >{{ trimLabel(product, factory) }}</v-btn>
+          <div
+            v-if="chainPartners(product, factory).length"
+            class="chain-fix-panel trim text-caption"
+          >
+            <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          </div>
+        </div>
       </tooltip>
       <v-chip v-if="shouldShowInternal(product, factory)" class="align-self-center sf-chip small green">
         <i class="fas fa-industry mr-1" />Internal
@@ -345,6 +371,7 @@
     toggleChecklistProductTree,
   } from '@/utils/factory-management/checklist'
   import { getPartDisplayName } from '@/utils/helpers'
+  import { loopChainPartners } from '@/utils/factory-management/product-loops'
   import { fixTargetSuffix, formatMw, formatNumber, formatNumberFully } from '@/utils/numberFormatter'
   import { getAsBuiltOutput } from '@/utils/factory-management/building-groups/as-built'
   import { Factory, FactoryItem, ItemType } from '@/interfaces/planner/FactoryInterface'
@@ -607,8 +634,28 @@
 
   // Named apart from a plain Trim when imports are what makes the target smaller.
   const trimLabel = (product: FactoryItem, factory: Factory): string =>
-    (isImportShortfallTrim(product, factory) ? 'Trim to import shortfall' : 'Trim') +
-    fixTargetLabel(product, factory)
+    chainPartners(product, factory).length
+      ? 'Trim chain'
+      : (isImportShortfallTrim(product, factory) ? 'Trim to import shortfall' : 'Trim') + fixTargetLabel(product, factory)
+
+  // The other lines a press would change when this line sits in a chain that feeds itself.
+  const chainPartners = (product: FactoryItem, factory: Factory) => loopChainPartners(factory, product)
+
+  // The chain's figures sit under the button, one per line, rather than on it, which would grow
+  // wide enough to push the row's chips off the card: this line's own target first, then the rest.
+  const chainCaption = (product: FactoryItem, factory: Factory): string[] => [
+    `${getPartDisplayName(product.id)} ${formatNumber(fixProductTarget(product, factory) ?? 0)}`,
+    ...chainPartners(product, factory).map(({ line, amount }) => `+ ${getPartDisplayName(line.id)} ${formatNumber(amount)}`),
+  ]
+
+  const chainTooltip = (product: FactoryItem, factory: Factory): string => {
+    const others = chainPartners(product, factory)
+      .map(({ line, amount }) => `<b>${getPartDisplayName(line.id)}</b> to ${formatNumber(amount)}/min`)
+      .join(' and ')
+    return `${getPartDisplayName(product.id)} and ${chainPartners(product, factory).map(({ line }) => getPartDisplayName(line.id)).join(' and ')} feed each other, ` +
+      'so changing one changes what the other needs.<br>' +
+      `This sets this line and ${others} in one go, so the whole chain comes out balanced.`
+  }
 
   const autocompletePartItemsGenerator = () => {
     const gameDataParts = getGameData().items.parts
@@ -705,6 +752,27 @@
     &::after {
       content: none;
     }
+  }
+}
+.chain-fix-button {
+  border-radius: 4px 4px 0 0;
+}
+// Joined to the bottom of its button as one element: square where they meet, rounded below.
+.chain-fix-panel {
+  border-radius: 0 0 4px 4px;
+  line-height: 1.25;
+  padding: 6px 10px 4px;
+  text-align: center;
+  white-space: nowrap;
+
+  &.satisfy {
+    background-color: #2e7d32;
+    color: #fff;
+  }
+
+  &.trim {
+    background-color: #c9b52a;
+    color: #000;
   }
 }
 </style>
