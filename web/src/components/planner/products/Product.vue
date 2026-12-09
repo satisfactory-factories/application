@@ -761,7 +761,7 @@
 .chain-fix-panel {
   border-radius: 0 0 4px 4px;
   line-height: 1.25;
-  padding: 3px 10px 4px;
+  padding: 6px 10px 4px;
   text-align: center;
   white-space: nowrap;
 
