@@ -125,50 +125,52 @@
         </v-chip>
       </tooltip>
       <!-- In a chain (lines feeding each other, like Recycled Plastic and Recycled Rubber) one press
-           sets every line in it, so the button says "chain" and names the other lines underneath. -->
-      <div
+           sets every line in it, so the button says "chain" and carries a darker panel beneath it,
+           joined on as one element, naming every line it sets. -->
+      <tooltip
         v-show="shouldShowFix(product, factory) == 'deficit'"
-        class="d-flex flex-column align-center align-self-center"
+        classes="align-self-center"
+        :disabled="chainPartners(product, factory).length === 0"
+        :text="chainTooltip(product, factory)"
       >
-        <tooltip :disabled="chainPartners(product, factory).length === 0" :text="chainTooltip(product, factory)">
+        <div class="d-flex flex-column">
           <v-btn
-            class="rounded"
+            :class="chainPartners(product, factory).length ? 'chain-fix-button' : 'rounded'"
             color="green"
             prepend-icon="fas fa-arrow-up"
             @click="doFixProduct(product, factory)"
           >{{ chainPartners(product, factory).length ? 'Satisfy chain' : `Satisfy${fixTargetLabel(product, factory)}` }}</v-btn>
-        </tooltip>
-        <div
-          v-if="chainPartners(product, factory).length"
-          :id="`${factory.id}-${product.id}-chain-caption`"
-          class="chain-caption text-caption"
-        >
-          <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          <div
+            v-if="chainPartners(product, factory).length"
+            :id="`${factory.id}-${product.id}-chain-caption`"
+            class="chain-fix-panel satisfy text-caption"
+          >
+            <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          </div>
         </div>
-      </div>
-      <div
+      </tooltip>
+      <tooltip
         v-show="shouldShowFix(product, factory) == 'surplus'"
-        class="d-flex flex-column align-center align-self-center"
+        classes="align-self-center"
+        :disabled="!isImportShortfallTrim(product, factory) && chainPartners(product, factory).length === 0"
+        :text="chainPartners(product, factory).length ? chainTooltip(product, factory) : 'This factory imports this item as well as making it, so it only has to produce what the imports don\'t cover.<br>Trimming sets the quantity to that difference and leaves the imports alone.'"
       >
-        <tooltip
-          :disabled="!isImportShortfallTrim(product, factory) && chainPartners(product, factory).length === 0"
-          :text="chainPartners(product, factory).length ? chainTooltip(product, factory) : 'This factory imports this item as well as making it, so it only has to produce what the imports don\'t cover.<br>Trimming sets the quantity to that difference and leaves the imports alone.'"
-        >
+        <div class="d-flex flex-column">
           <v-btn
-            class="rounded"
+            :class="chainPartners(product, factory).length ? 'chain-fix-button' : 'rounded'"
             color="yellow"
             prepend-icon="fas fa-arrow-down"
             size="default"
             @click="doFixProduct(product, factory)"
           >{{ trimLabel(product, factory) }}</v-btn>
-        </tooltip>
-        <div
-          v-if="chainPartners(product, factory).length"
-          class="chain-caption text-caption"
-        >
-          <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          <div
+            v-if="chainPartners(product, factory).length"
+            class="chain-fix-panel trim text-caption"
+          >
+            <div v-for="(captionLine, i) in chainCaption(product, factory)" :key="i">{{ captionLine }}</div>
+          </div>
         </div>
-      </div>
+      </tooltip>
       <v-chip v-if="shouldShowInternal(product, factory)" class="align-self-center sf-chip small green">
         <i class="fas fa-industry mr-1" />Internal
       </v-chip>
@@ -752,11 +754,25 @@
     }
   }
 }
-.chain-caption {
-  line-height: 1.2;
-  margin-top: 2px;
-  opacity: 0.8;
+.chain-fix-button {
+  border-radius: 4px 4px 0 0;
+}
+// Joined to the bottom of its button as one element: square where they meet, rounded below.
+.chain-fix-panel {
+  border-radius: 0 0 4px 4px;
+  line-height: 1.25;
+  padding: 3px 10px 4px;
   text-align: center;
   white-space: nowrap;
+
+  &.satisfy {
+    background-color: #2e7d32;
+    color: #fff;
+  }
+
+  &.trim {
+    background-color: #c9b52a;
+    color: #000;
+  }
 }
 </style>
