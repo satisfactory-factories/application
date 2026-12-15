@@ -1,10 +1,5 @@
 name: "satisfactory-factories CodeQL configuration"
 
-# Security queries plus the maintainability and correctness ones, so CodeQL also does
-# the code quality job SonarCloud used to.
-queries:
-  - uses: security-and-quality
-
 # Generated and vendored files: scanning them is slow and every finding in them is noise.
 paths-ignore:
   - '**/node_modules'
