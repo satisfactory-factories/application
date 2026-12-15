@@ -1,0 +1,81 @@
+name: SonarCloud
+
+# CI-based analysis: Automatic Analysis must be off for this project in SonarCloud
+# (Administration > Analysis Method), or both analyses fail.
+# sonar.qualitygate.wait in sonar-project.properties makes this job fail when the
+# quality gate does.
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
+  pull_request:
+    branches:
+      - main
+      - beta
+    paths-ignore:
+      - '**/*.md'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sonarcloud-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Fork PRs get no secrets, so they can't be analysed here.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      # Until the SONAR_TOKEN secret exists the job says so and passes, rather than
+      # failing every PR on a setup step nobody has done yet.
+      - name: Check for the SonarCloud token
+        id: token
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::warning::SONAR_TOKEN is not set, so SonarCloud analysis was skipped."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.token.outputs.present == 'true'
+        with:
+          # Full history, so new code and blame are worked out correctly.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: '24'
+
+      - name: Install pnpm
+        if: steps.token.outputs.present == 'true'
+        run: corepack enable
+
+      - name: Install dependencies
+        if: steps.token.outputs.present == 'true'
+        run: pnpm install --filter web... --filter parsing...
+
+      - name: Web coverage
+        if: steps.token.outputs.present == 'true'
+        working-directory: web
+        run: pnpm exec vitest run --silent --coverage --coverage.reporter=lcov
+
+      - name: Parsing coverage
+        if: steps.token.outputs.present == 'true'
+        working-directory: parsing
+        run: pnpm test
+
+      - name: SonarCloud scan
+        if: steps.token.outputs.present == 'true'
+        uses: SonarSource/sonarqube-scan-action@v8
