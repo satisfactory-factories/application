@@ -1,6 +1,11 @@
 name: "satisfactory-factories CodeQL configuration"
-queries:
-  - name: "Ignore false positives for mock-token"
-    where:
-      - pattern: "mock-token"
-    reason: "This is a mock token used for testing purposes and should not be flagged by CodeQL."
+
+# Generated and vendored files: scanning them is slow and every finding in them is noise.
+paths-ignore:
+  - '**/node_modules'
+  - '**/dist'
+  - '**/coverage'
+  - 'web/public/gameData_*.json'
+  - 'parsing/game-docs.json'
+  - 'parsing/gameData.json'
+  - 'youtube'
