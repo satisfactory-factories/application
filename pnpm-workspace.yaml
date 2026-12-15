@@ -58,16 +58,28 @@ allowBuilds:
 # that governs what Renovate proposes, not what an override pins.
 overrides:
   js-yaml@^3.13.1: 5.4.2
-  # Security overrides (Dependabot, 2026-11-10). Each pulls a transitive dependency
-  # onto its first patched release where the parent's own range cannot reach it.
+  # Security overrides (Dependabot, 2026-11-10, refreshed 2026-12-15). Each pulls a
+  # transitive dependency onto its first patched release where the parent's own range
+  # cannot reach it, or where the floor keeps the lockfile from settling back on a
+  # vulnerable version.
   #
-  # multer: @nestjs/platform-express 12.1.x pins multer 2.4.0 exactly; 2.5.0 is the
-  # fix and the same major. Drop this once Nest is at 12.4+, which ships 2.5.0 itself.
-  multer@<2.5.0: 2.5.0
-  # glob and minimatch have no patched release on the 9/10/13 lines, only 14.0.2 and
-  # 11.0.1. Their library APIs are unchanged across those majors for what our tools
+  # glob and minimatch have no patched release on the 9/10/13 lines, only 14.x and
+  # 11.x. Their library APIs are unchanged across those majors for what our tools
   # call (globSync/glob, minimatch(), new Minimatch) with one exception: minimatch 11
   # drops the makeRe export, and the only consumer of it here is eslint-plugin-import-x,
   # which is why the catalog moved to 4.18.1 (it declares ^11.0.1 support).
-  glob@>=9.0.0 <14.0.2: ^14.0.4
-  minimatch@>=7.0.0 <11.0.1: ^11.0.5
+  # glob 14.0.6 fixes the ignore-pattern advisories; minimatch 11.0.8 fixes the
+  # mergeRows compile-time, pattern-cache and escape() advisories.
+  glob@>=9.0.0 <14.0.6: ^14.0.9
+  minimatch@>=7.0.0 <11.0.8: ^11.0.13
+  # cross-spawn: eslint asks for ^7.0.6; 7.1.1 is the first release clear of all
+  # three Windows injection advisories. Same major, so this is only a floor.
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.2
+  # terser: reached through vite and terser-webpack-plugin; 5.51.3 fixes the
+  # sourcesContent leak.
+  terser@>=5.0.0 <5.51.3: ^5.51.4
+  # mongodb: mongodb-memory-server 11.x pins the driver at ~7.5.0, which carries the
+  # SRV-redirect, timeout-reply and OIDC advisories (test-only use). 12.x asks for
+  # ^7.9.0 itself, so drop this when the catalog moves to mongodb-memory-server 12.
+  # mongoose 9.13 already brings ~7.9 for the API's runtime driver.
+  mongodb@>=3.3.3 <7.9.0: ~7.9.1
