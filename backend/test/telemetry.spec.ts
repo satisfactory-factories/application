@@ -346,7 +346,7 @@ describe('POST /telemetry', () => {
       const body = await scrape()
       const labels = labelValues(body, 'sf_clients_by_version', 'version')
 
-      expect(labels.length).toBe(METRICS_VERSION_LABEL_LIMIT + 1)
+      expect(labels).toHaveLength(METRICS_VERSION_LABEL_LIMIT + 1)
       expect(labels).toContain(TELEMETRY_VERSION_FALLBACK)
       // Nothing is lost, only relabelled: the tail is counted under `other`.
       expect(sample(body, 'sf_clients_by_version', `version="${TELEMETRY_VERSION_FALLBACK}"`))

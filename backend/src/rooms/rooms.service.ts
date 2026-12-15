@@ -118,7 +118,9 @@ export class RoomsService {
     await this.steps.run('bump-rooms-revision', () => this.bumpRoomsRevision([userId]))
     await this.steps.run('record-activity', () => this.activity.recordOnce(roomId, userId, kind))
 
-    const status: EnsureRoomStatus = created ? 'created' : hadMembership ? 'already_exists' : 'resumed'
+    let status: EnsureRoomStatus = 'resumed'
+    if (created) status = 'created'
+    else if (hadMembership) status = 'already_exists'
     this.events.emit('rooms_changed', { userIds: [userId] })
 
     const membership = await this.memberships.findOne({ userId, roomId }).lean()

@@ -22,7 +22,7 @@ describe('Simple factory plan', () => {
       expect(ingotFac.name).toBe('Iron Ingots')
     })
     it('should have a product', () => {
-      expect(ingotFac.products.length).toBe(1)
+      expect(ingotFac.products).toHaveLength(1)
       expect(ingotFac.products[0].id).toBe('IronIngot')
       expect(ingotFac.products[0].amount).toBe(100)
       expect(ingotFac.products[0].recipe).toBe('IngotIron')

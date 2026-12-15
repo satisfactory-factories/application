@@ -47,6 +47,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.4.11",
     "eslint": "catalog:",
+    "eslint-plugin-sonarjs": "catalog:",
     "eslint-plugin-vue": "^10.9.2",
     "jsdom": "^30.0.0",
     "mongodb-memory-server": "catalog:",

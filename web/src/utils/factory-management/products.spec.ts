@@ -57,7 +57,7 @@ describe('products', () => {
 
   describe('addProductToFactory', () => {
     it('should add a product to a factory', () => {
-      expect(mockFactory.products.length).toBe(1)
+      expect(mockFactory.products).toHaveLength(1)
       expect(mockFactory.products[0].id).toBe('IronIngot')
     })
 
@@ -69,7 +69,7 @@ describe('products', () => {
       }
       addProductToFactory(mockFactory, mockProductAlt)
 
-      expect(mockFactory.products.length).toBe(2)
+      expect(mockFactory.products).toHaveLength(2)
       expect(mockFactory.products[1].id).toBe('IronIngot')
     })
 
@@ -447,18 +447,18 @@ describe('products', () => {
 
   describe('shouldShowFix', () => {
     it('should return null if there\'s no product', () => {
-      expect(shouldShowFix({} as FactoryItem, mockFactory)).toBe(null)
+      expect(shouldShowFix({} as FactoryItem, mockFactory)).toBeNull()
     })
     it('should return null if there\'s no part', () => {
       mockFactory.parts = {}
-      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBe(null)
+      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBeNull()
     })
     it('should return null if there\'s no product amount', () => {
       mockFactory.products[0].amount = 0
-      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBe(null)
+      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBeNull()
 
       mockFactory.products[0].amount = 1
-      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBe(null)
+      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBeNull()
     })
     it('should return deficit if there\'s an deficit', () => {
       calculatePartMetrics(mockFactory, gameData)
@@ -473,7 +473,7 @@ describe('products', () => {
       mockFactory.parts.IronIngot.amountRemaining = 50
       mockFactory.parts.IronIngot.amountRequired = 0
 
-      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBe(null)
+      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBeNull()
     })
     it('should return surplus if there\'s an surplus', () => {
       calculatePartMetrics(mockFactory, gameData)
@@ -499,7 +499,7 @@ describe('products', () => {
 
       expect(mockFactory.parts.IronIngot.amountRequired).toBe(100)
 
-      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBe(null)
+      expect(shouldShowFix(mockFactory.products[0], mockFactory)).toBeNull()
     })
   })
 
@@ -632,11 +632,11 @@ describe('products', () => {
 
   describe('fixProductTarget', () => {
     it('should return null if the product ID is missing', () => {
-      expect(fixProductTarget({ id: '', amount: 100, recipe: 'IngotIron' } as FactoryItem, mockFactory)).toBe(null)
+      expect(fixProductTarget({ id: '', amount: 100, recipe: 'IngotIron' } as FactoryItem, mockFactory)).toBeNull()
     })
 
     it('should return null if the part has not been calculated', () => {
-      expect(fixProductTarget({ id: 'IronPlate', amount: 100, recipe: 'IronPlate' } as FactoryItem, mockFactory)).toBe(null)
+      expect(fixProductTarget({ id: 'IronPlate', amount: 100, recipe: 'IronPlate' } as FactoryItem, mockFactory)).toBeNull()
     })
 
     it('should report the quantity fixProduct would set', () => {
@@ -706,7 +706,7 @@ describe('products', () => {
 
       expect(main.products[0].amount).toBe(3132)
       expect(main.parts.LiquidOil.amountRemaining).toBe(0)
-      expect(shouldShowFix(main.products[0], main)).toBe(null)
+      expect(shouldShowFix(main.products[0], main)).toBeNull()
     })
 
     it('should never ask for a negative quantity', () => {

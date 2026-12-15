@@ -1,0 +1,164 @@
+{
+  "e2e/helpers/planner.ts": {
+    "sonarjs/no-fixed-wait-in-tests": {
+      "count": 1
+    },
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "e2e/tests/loading-tab.e2e.ts": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "e2e/tests/offline-backend-down.e2e.ts": {
+    "sonarjs/no-fixed-wait-in-tests": {
+      "count": 1
+    }
+  },
+  "e2e/tests/sidebar-tabs.e2e.ts": {
+    "sonarjs/no-fixed-wait-in-tests": {
+      "count": 1
+    }
+  },
+  "playwright.config.ts": {
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  },
+  "src/components/planner/Planner.vue": {
+    "sonarjs/no-nested-conditional": {
+      "count": 2
+    }
+  },
+  "src/components/planner/groups/PlannerSidebarFactoryRow.vue": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/components/planner/imports/Imports.vue": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/components/planner/products/Product.vue": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/components/planner/products/RecipePicker.vue": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/config/config.ts": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/pages/changelog.vue": {
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  },
+  "src/stores/app-store.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/stores/auth-store.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    }
+  },
+  "src/stores/room-sync-store.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 3
+    },
+    "sonarjs/no-nested-conditional": {
+      "count": 2
+    }
+  },
+  "src/stores/rooms-store.ts": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/utils/factory-management/building-groups/common.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    }
+  },
+  "src/utils/factory-management/checklist.ts": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/utils/factory-management/ghost-fuzz.spec.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/utils/factory-management/product-loops.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/utils/factory-management/raw-wizard.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    }
+  },
+  "src/utils/factory-management/syncState.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/utils/statistics.ts": {
+    "sonarjs/no-nested-conditional": {
+      "count": 1
+    }
+  },
+  "src/utils/version.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "testing/browser/checklist-checkbox.e2e.mjs": {
+    "sonarjs/code-eval": {
+      "count": 2
+    }
+  },
+  "testing/browser/custom-buildings.e2e.mjs": {
+    "sonarjs/no-nested-template-literals": {
+      "count": 1
+    },
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  },
+  "testing/browser/migration.e2e.mjs": {
+    "sonarjs/no-nested-template-literals": {
+      "count": 1
+    }
+  },
+  "testing/browser/reactivity.e2e.mjs": {
+    "sonarjs/no-nested-template-literals": {
+      "count": 1
+    }
+  },
+  "testing/browser/status.e2e.mjs": {
+    "sonarjs/no-nested-template-literals": {
+      "count": 1
+    }
+  },
+  "testing/browser/utility-collisions.mjs": {
+    "sonarjs/cognitive-complexity": {
+      "count": 2
+    },
+    "sonarjs/regex-complexity": {
+      "count": 1
+    }
+  }
+}

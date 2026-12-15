@@ -1,0 +1,12 @@
+{
+  "src/auth/auth.service.ts": {
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  },
+  "src/metrics/metrics.service.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  }
+}

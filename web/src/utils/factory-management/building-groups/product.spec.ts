@@ -42,14 +42,14 @@ describe('productBuildingGroups', async () => {
     mockFactory.products[0].buildingGroups = []
 
     buildingGroups = mockFactory.products[0].buildingGroups
-    expect(buildingGroups.length).toBe(0)
+    expect(buildingGroups).toHaveLength(0)
   })
 
   describe('addProductBuildingGroup', () => {
     it('should add a new group to the product with the correct building count', () => {
       addProductBuildingGroup(mockFactory.products[0], mockFactory, true)
 
-      expect(buildingGroups.length).toBe(1)
+      expect(buildingGroups).toHaveLength(1)
       expect(buildingGroups[0].buildingCount).toBe(5)
     })
 
@@ -78,7 +78,7 @@ describe('productBuildingGroups', async () => {
 
       const product = mockFactory.products[1]
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroups[0].buildingCount).toBe(5)
     })
   })
@@ -209,7 +209,7 @@ describe('productBuildingGroups', async () => {
 
         remainderToNewGroup(product, ItemType.Product, mockFactory)
 
-        expect(product.buildingGroups.length).toBe(3)
+        expect(product.buildingGroups).toHaveLength(3)
         expect(product.buildingGroups[2].buildingCount).toBe(1)
         expect(product.buildingGroups[2].overclockPercent).toBe(100)
       })
@@ -225,7 +225,7 @@ describe('productBuildingGroups', async () => {
 
         remainderToNewGroup(product, ItemType.Product, mockFactory)
 
-        expect(product.buildingGroups.length).toBe(3)
+        expect(product.buildingGroups).toHaveLength(3)
         expect(product.buildingGroups[2].buildingCount).toBe(1)
         expect(product.buildingGroups[2].overclockPercent).toBe(50)
       })
@@ -241,7 +241,7 @@ describe('productBuildingGroups', async () => {
 
         remainderToNewGroup(product, ItemType.Product, mockFactory)
 
-        expect(product.buildingGroups.length).toBe(2)
+        expect(product.buildingGroups).toHaveLength(2)
       })
     })
   })

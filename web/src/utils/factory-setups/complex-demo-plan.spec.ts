@@ -40,7 +40,7 @@ describe('Complex Demo Plan', () => {
     expect(factories.length).toBeGreaterThan(0)
   })
   it('should have the expected number of factories', () => {
-    expect(factories.length).toBe(14)
+    expect(factories).toHaveLength(14)
   })
   describe('Presentation', () => {
     it('should give every factory an icon the registry knows', () => {
@@ -139,7 +139,7 @@ describe('Complex Demo Plan', () => {
   })
   describe('Oil Processing', () => {
     it('should have Oil Processing factory configured correctly', () => {
-      expect(oilFac.products.length).toBe(3)
+      expect(oilFac.products).toHaveLength(3)
       // The oil comes first so the factory reads in the order it flows: extract, refine, burn.
       expect(oilFac.products[0].id).toBe('LiquidOil')
       expect(oilFac.products[0].amount).toBe(960)
@@ -331,7 +331,7 @@ describe('Complex Demo Plan', () => {
 
   describe('Copper Ingots', () => {
     it('should have Copper Ingots factory configured correctly', () => {
-      expect(copperIngotsFac.products.length).toBe(1)
+      expect(copperIngotsFac.products).toHaveLength(1)
       expect(copperIngotsFac.products[0].id).toBe('CopperIngot')
       expect(copperIngotsFac.products[0].amount).toBe(520)
 
@@ -385,7 +385,7 @@ describe('Complex Demo Plan', () => {
 
   describe('Copper Basics', () => {
     it('should have Copper Basics factory configured correctly', () => {
-      expect(copperBasicsFac.products.length).toBe(3)
+      expect(copperBasicsFac.products).toHaveLength(3)
       expect(copperBasicsFac.products[0].id).toBe('Wire')
       expect(copperBasicsFac.products[0].amount).toBe(400)
       expect(copperBasicsFac.products[1].id).toBe('Cable')
@@ -394,7 +394,7 @@ describe('Complex Demo Plan', () => {
       expect(copperBasicsFac.products[2].amount).toBe(160)
 
       // Inputs
-      expect(copperBasicsFac.inputs.length).toBe(1)
+      expect(copperBasicsFac.inputs).toHaveLength(1)
       expect(copperBasicsFac.inputs[0].factoryId).toBe(copperIngotsFac.id)
       expect(copperBasicsFac.inputs[0].outputPart).toBe('CopperIngot')
       expect(copperBasicsFac.inputs[0].amount).toBe(480) // Deliberate shortage: it needs 520
@@ -412,11 +412,11 @@ describe('Complex Demo Plan', () => {
 
   describe('Circuit Boards', () => {
     it('should have Circuit Boards factory configured correctly', () => {
-      expect(circuitBoardsFac.products.length).toBe(1)
+      expect(circuitBoardsFac.products).toHaveLength(1)
       expect(circuitBoardsFac.products[0].id).toBe('CircuitBoard')
       expect(circuitBoardsFac.products[0].amount).toBe(80)
 
-      expect(circuitBoardsFac.inputs.length).toBe(2)
+      expect(circuitBoardsFac.inputs).toHaveLength(2)
       expect(circuitBoardsFac.inputs[0].outputPart).toBe('CopperSheet')
       expect(circuitBoardsFac.inputs[0].amount).toBe(160)
       expect(circuitBoardsFac.inputs[1].outputPart).toBe('Plastic')
@@ -435,11 +435,11 @@ describe('Complex Demo Plan', () => {
 
   describe('Computers', () => {
     it('should have Computers factory configured correctly', () => {
-      expect(computersFac.products.length).toBe(1)
+      expect(computersFac.products).toHaveLength(1)
       expect(computersFac.products[0].id).toBe('Computer')
       expect(computersFac.products[0].amount).toBe(20)
 
-      expect(computersFac.inputs.length).toBe(3)
+      expect(computersFac.inputs).toHaveLength(3)
       expect(computersFac.inputs[0].outputPart).toBe('Plastic')
       expect(computersFac.inputs[0].amount).toBe(320)
       expect(computersFac.inputs[1].outputPart).toBe('Cable')
@@ -454,7 +454,7 @@ describe('Complex Demo Plan', () => {
 
   describe('Uranium Power', () => {
     it('should have Uranium Power factory configured correctly', () => {
-      expect(uraniumFac.products.length).toBe(7)
+      expect(uraniumFac.products).toHaveLength(7)
       // The ore it digs for itself comes first, so the factory reads in the order it flows.
       expect(uraniumFac.products[0].id).toBe('OreUranium')
       expect(uraniumFac.products[0].amount).toBe(120)
@@ -470,7 +470,7 @@ describe('Complex Demo Plan', () => {
       expect(uraniumFac.products[5].id).toBe('UraniumCell')
       expect(uraniumFac.products[5].amount).toBe(100)
 
-      expect(uraniumFac.powerProducers.length).toBe(1)
+      expect(uraniumFac.powerProducers).toHaveLength(1)
       // toMatchObject: the producer also carries building group state not asserted here
       expect(uraniumFac.powerProducers[0]).toMatchObject({
         building: 'generatornuclear',
@@ -765,10 +765,10 @@ describe('Complex Demo Plan', () => {
 
   describe('Plutonium Processing', () => {
     it('should have Plutonium Processing factory configured correctly', () => {
-      expect(plutoniumFac.products.length).toBe(1)
+      expect(plutoniumFac.products).toHaveLength(1)
       expect(plutoniumFac.products[0].id).toBe('NonFissibleUranium')
       expect(plutoniumFac.products[0].amount).toBe(33.333)
-      expect(plutoniumFac.inputs.length).toBe(1)
+      expect(plutoniumFac.inputs).toHaveLength(1)
       expect(plutoniumFac.inputs[0].outputPart).toBe('NuclearWaste')
       expect(plutoniumFac.inputs[0].amount).toBe(100)
     })
@@ -893,7 +893,7 @@ describe('Complex Demo Plan', () => {
 
   describe('Alien Power', () => {
     it('should have three augmenters producing 500 MW each', () => {
-      expect(alienPowerFac.powerProducers.length).toBe(1)
+      expect(alienPowerFac.powerProducers).toHaveLength(1)
       expect(alienPowerFac.powerProducers[0]).toMatchObject({
         building: 'alienpoweraugmenter',
         buildingCount: 3,
@@ -943,7 +943,7 @@ describe('Complex Demo Plan', () => {
 
   describe('Geothermal Power', () => {
     it('should have one producer per geyser purity', () => {
-      expect(geothermalFac.powerProducers.length).toBe(3)
+      expect(geothermalFac.powerProducers).toHaveLength(3)
       expect(geothermalFac.powerProducers[0]).toMatchObject({
         building: 'geothermalgenerator',
         buildingCount: 4,

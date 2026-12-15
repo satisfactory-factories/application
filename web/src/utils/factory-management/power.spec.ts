@@ -54,7 +54,7 @@ describe('power', () => {
       expect(factory.powerProducers[0].buildingAmount).toBe(5)
     })
 
-    it('should add a power producer to the factory via buildings', () => {
+    it('should add a power producer to the factory via power', () => {
       addPowerProducerToFactory(factory, {
         building: 'generatorfuel',
         powerAmount: 250,
@@ -254,7 +254,7 @@ describe('power', () => {
       expect(factory.powerProducers[0].buildingAmount).toBe(1.92)
       expect(factory.powerProducers[0].buildingCount).toBe(1.92)
       expect(factory.powerProducers[0].fuelAmount).toBe(38.4)
-      expect(factory.powerProducers[0].byproduct).toBe(null)
+      expect(factory.powerProducers[0].byproduct).toBeNull()
       expect(factory.powerProducers[0].powerAmount).toBe(480)
       expect(factory.powerProducers[0].powerProduced).toBe(480)
       expect(factory.powerProducers[0].recipe).toBe('GeneratorFuel_LiquidFuel')
@@ -595,7 +595,7 @@ describe('power', () => {
         expect(producer.powerProduced).toBe(800) // 2x 400 MW pure geysers
         expect(producer.ingredients).toEqual([])
         expect(producer.fuelAmount).toBe(0)
-        expect(producer.byproduct).toBe(null)
+        expect(producer.byproduct).toBeNull()
         expect(factory.power.produced).toBe(800)
         // The oscillation range flows up to the factory totals.
         expect(factory.power.producedMin).toBe(400)
@@ -876,7 +876,7 @@ describe('power', () => {
 
     it('should offer nothing when the fuel exactly matches the supply', () => {
       expect(factory.parts.LiquidFuel.amountRemaining).toBe(0)
-      expect(shouldShowFuelFix(producer, factory, gameData)).toBe(null)
+      expect(shouldShowFuelFix(producer, factory, gameData)).toBeNull()
     })
 
     it('should offer nothing when the factory supplies none of the fuel', () => {
@@ -890,8 +890,8 @@ describe('power', () => {
       calculateFactories([importer], gameData)
 
       expect(importer.parts.LiquidFuel.amountSupplied).toBe(0)
-      expect(shouldShowFuelFix(importer.powerProducers[0], importer, gameData)).toBe(null)
-      expect(fuelFixTarget(importer.powerProducers[0], importer, gameData)).toBe(null)
+      expect(shouldShowFuelFix(importer.powerProducers[0], importer, gameData)).toBeNull()
+      expect(fuelFixTarget(importer.powerProducers[0], importer, gameData)).toBeNull()
     })
 
     describe('another recipe takes a share of the same fuel', () => {
@@ -919,7 +919,7 @@ describe('power', () => {
         // The power follows the fuel: 1160/min at 12.5 MW an item.
         expect(producer.powerProduced).toBe(14500)
         // ...and there is nothing left to offer.
-        expect(shouldShowFuelFix(producer, factory, gameData)).toBe(null)
+        expect(shouldShowFuelFix(producer, factory, gameData)).toBeNull()
       })
     })
 
@@ -942,7 +942,7 @@ describe('power', () => {
 
         expect(producer.ingredients[0].perMin).toBe(1500)
         expect(factory.parts.LiquidFuel.amountRemaining).toBe(0)
-        expect(shouldShowFuelFix(producer, factory, gameData)).toBe(null)
+        expect(shouldShowFuelFix(producer, factory, gameData)).toBeNull()
       })
 
       it('should ignore an export request being met from the same surplus', () => {
@@ -989,8 +989,8 @@ describe('power', () => {
         })
         calculateFactories([geo], gameData)
 
-        expect(producerFuelPart(geo.powerProducers[0], gameData)).toBe(null)
-        expect(shouldShowFuelFix(geo.powerProducers[0], geo, gameData)).toBe(null)
+        expect(producerFuelPart(geo.powerProducers[0], gameData)).toBeNull()
+        expect(shouldShowFuelFix(geo.powerProducers[0], geo, gameData)).toBeNull()
       })
 
       // The augmenter has ingredients once its groups are fed matrixes, but the rate comes from
@@ -1009,8 +1009,8 @@ describe('power', () => {
         calculateFactories([augmented], gameData)
 
         expect(augmented.powerProducers[0].ingredients[0].part).toBe('AlienPowerFuel')
-        expect(producerFuelPart(augmented.powerProducers[0], gameData)).toBe(null)
-        expect(shouldShowFuelFix(augmented.powerProducers[0], augmented, gameData)).toBe(null)
+        expect(producerFuelPart(augmented.powerProducers[0], gameData)).toBeNull()
+        expect(shouldShowFuelFix(augmented.powerProducers[0], augmented, gameData)).toBeNull()
       })
     })
   })

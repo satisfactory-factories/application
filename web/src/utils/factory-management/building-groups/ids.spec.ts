@@ -64,7 +64,7 @@ describe('building group ids', () => {
 
       expect(allGroupIds(clientA)).toEqual(allGroupIds(clientB))
       // Guards against the assertion above passing on two empty lists.
-      expect(allGroupIds(clientA).length).toBe(3)
+      expect(allGroupIds(clientA)).toHaveLength(3)
     })
 
     it('should mint the same ids every time, over many fresh runs', () => {
@@ -167,7 +167,7 @@ describe('building group ids', () => {
         addBuildingGroup(product, ItemType.Product, factory)
       }
 
-      expect(product.buildingGroups.length).toBe(26)
+      expect(product.buildingGroups).toHaveLength(26)
       const ids = allGroupIds(factory)
       expect(new Set(ids).size).toBe(ids.length)
     })

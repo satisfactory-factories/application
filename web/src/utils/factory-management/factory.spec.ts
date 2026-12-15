@@ -9,8 +9,8 @@ describe('Factory Management', () => {
       const fac = newFactory('My new factory')
       expect(fac.id).toBeGreaterThan(0)
       expect(fac.name).toBe('My new factory')
-      expect(fac.products.length).toBe(0)
-      expect(fac.tasks.length).toBe(0)
+      expect(fac.products).toHaveLength(0)
+      expect(fac.tasks).toHaveLength(0)
     })
 
     // Nothing recalculates on add, so this is the shape the first sync op carries. An

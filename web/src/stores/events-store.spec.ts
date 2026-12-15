@@ -213,7 +213,7 @@ describe('events-store', () => {
     })
 
     it('keeps usage recorded while the flush was in flight', async () => {
-      let release: (outcome: 'accepted') => void = () => undefined
+      let release!: (outcome: 'accepted') => void
       vi.mocked(api.sendEventReport).mockReturnValue(new Promise(resolve => { release = resolve }))
       store.recordUsage('search_jump', 2)
 
@@ -292,7 +292,7 @@ describe('events-store', () => {
     it('accepts every reason the server knows about', () => {
       for (const reason of EVENT_REASONS) store.record(reason)
 
-      expect(Object.keys(store.pending()).length).toBe(EVENT_REASONS.length)
+      expect(Object.keys(store.pending())).toHaveLength(EVENT_REASONS.length)
     })
   })
 })
