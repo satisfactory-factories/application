@@ -2,19 +2,19 @@
 name: factory-groups-invariant
 description: Groups are denormalised onto each factory and expressed as a sort of the one flat array — both break silently if you forget
 metadata:
+  volatility: durable
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-08-28
 ---
 
 Two decisions underpin factory groups, and both fail quietly rather than loudly.
 
 **The group record lives on the factory, not the tab.** `Factory.group` is the whole
 `FactoryGroup`, copied onto every member. `FactoryTab.groups` holds only groups with no members
-yet. This looks redundant until you look at what actually moves a plan: the cloud save payload is
-a bare `Factory[]` (`sync-actions.ts`), `addTab()` rebuilds a tab from four named fields, and
-templates and crash recovery all carry factories rather than tabs. A group held on the tab would
+yet. This looks redundant until you look at what actually moves a plan: templates, imports and crash recovery
+carry factories rather than tabs. (The original reason, a cloud save payload of bare `Factory[]`,
+went with v0.7.0: rooms now sync `groups` as their own tab field, and `addTab()` copies them.) A group held on the tab would
 be dropped by every one of those, stranding factories that still claimed membership — and the
 load-time repair would then clear them. Denormalised, every existing transport carries groups for
 free and a cloud restore rebuilds the whole set from the factories alone. The cost is a
@@ -27,8 +27,8 @@ mounted `BuildingGroups` listens to and recalculates from — then unmounted and
 `PlannerFactory` cards. Measured: ~3.6s to reopen, against ~60ms once it moved to
 `useGroupCollapse` (its own localStorage key, no plan writes) and the cards were hidden rather than
 destroyed. The general lesson: **anything that fans out to every factory pays the emit tax, so
-never put view state on the group record.** Cards stay mounted once seen; a group shut at load
-never mounts them, which is the only reason a collapsed plan opens faster rather than slower.
+never put view state on the group record.** Since #743 the planner shows one factory at a time, so the
+mount cost no longer applies; the fanout lesson does.
 
 **Grouping is a sort of the one flat factories array**, not a parallel structure:
 group-contiguous, in group order, Ungrouped first, `displayOrder` still the index. The planner's

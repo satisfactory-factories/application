@@ -3,41 +3,35 @@
 
 - [Satisfactory Factories project](project-satisfactory-factories.md) — logistics planner for the game; my architecture docs live in `docs/architecture/`
 - [Renovate catalog lockfile mismatch](renovate-catalog-lockfile-mismatch.md) — why `sharedWorkspaceLockfile` must stay true; Renovate only ever commits the root lockfile
-- [Backend deploy & prod drift](backend-deploy-and-prod-drift.md) — before assuming the API is deployable from `main`, or reading a green Actions run as a successful deploy
+- [Backend deploy & box drift](backend-deploy-and-prod-drift.md) — the box compose file and update script are hand-mirrored and synced by nothing; the fixed 3000/3001 ports
 - [Preview API environment](preview-api-environment.md) — the second API previews point at; shared, port 3002, and nothing puts it back on `main`
 - [Building groups](building-groups-branch-status.md) — how overclocking/somersloops work and their gotchas; shipped, the branch it was built on is dead
 - [Calc engine gotchas](calc-engine-gotchas.md) — double-pass recalc, load-bearing step order, migration patches, and other traps
-- [Sync v0.7.0 realtime rooms](project-sync-v7-rooms.md) — built and green on `claude/sync-mechanism-refactor-7b021b`, not yet merged; file map, locked decisions and the flagged follow-ups
+- [Sync v0.7.0 realtime rooms](project-sync-v7-rooms.md) — merged to `main` in #674 (2026-09-09); file map, locked decisions and the flagged follow-ups
 - [Offline durability](offline-durability.md) — content, intent, revision and any unanswered conflict are one durable generation, journalled per browser instance; read before touching plan persistence
-- [Tab sync v2 rework](project-tab-sync-v2.md) — superseded by sync v0.7.0; `tab-sync-v2` branch is a design reference only
 - [Scope plans per session](feedback-scope-plans-per-session.md) — split big multi-part features into separate plans/branches/sessions
-- [Opus workers, Fable orchestrator](feedback-opus-workers-fable-orchestrator.md) — subagents inherit the session model; pin model:'opus' on every agent() call
 - [Graph rebuild plan (parked)](project-graph-rebuild-plan.md) — Vue Flow graph-view rebuild plan saved to repo `.claude/plans/graph-view-vue-flow-rebuild.md`, decisions locked, M1–M6 not started
-- [AWESOME Sink plan (Beta v0.6)](project-awesome-sink-plan.md) — sink + byproduct routing plan approved, in `.claude/plans/awesome-sink-and-byproduct-routing.md`; do NOT implement during Beta v0.5
+- [AWESOME Sink plan (history)](project-awesome-sink-plan.md) — the July plan is not what shipped; #558 counts sinks as buildings, byproduct routing never started
 - [Surplus disposition is not production-tied](surplus-disposition-not-production-tied.md) — sink/depot features key off surplus alone, never off whether the factory makes the part
 - [TDD specs fail intentionally](tdd-specs-fail-intentionally.md) — web/testing/tdd/ holds WIP specs written before implementation; failures there may be pre-existing user work
-- [Dependency modernization plan](dependency-modernization-plan.md) — phased upgrade programme state; TS capped at 6.0, ESLint target 9+neostandard, vue-router pinned ~4.4.5, VNumberInput gotchas
+- [Dependency constraints](dependency-modernization-plan.md) — TS capped at 6.0, neostandard vs ESLint 10 workaround, VNumberInput defaults, CI still on Node 24
 - [Vuetify 4 migration](vuetify-4-migration-checklist.md) — done in PR #490; cascade layers invert app-vs-Vuetify precedence, and one layer bug only shows in a production build
 - [Color system](color-system.md) — semantic colours live in utils/colors.ts → --sf-* CSS vars; use sfColors / semantic sf-chip classes, never new literal hexes
 - [Verify: tab navigation](verify-tab-navigation.md) — puppeteer recipe for adding/switching factory tabs (:scope > add btn; factory .v-tabs = the one without "Change Log")
 - [Verify: export calculator](verify-export-calculator.md) — open the tray via export chips w/ '/min' text (not the calc button); scope belt selectors to .belt-section
 - [FontAwesome dynamic icons](fontawesome-dynamic-icons.md) — FA SVG replacement detaches `<i>`; toggle a wrapper span, never `:class`-flip an icon
-- [Rendering rework + loader intent](rendering-rework-loader-intent.md) — planned on-select factory rendering; loader should track calc not render; don't micro-opt the 75ms stagger before that lands
 - [Verify: colour iteration](verify-color-iteration.md) — compare style candidates by editing the file through HMR; DOM overrides get clobbered by Vue re-renders
-- [Perf: devtools sync watcher](perf-devtools-sync-watcher.md) — the add-factory hang was Pinia devtools' deep+sync $subscribe (O(n²) traverse per write); fixed by the clone-run-commit engine
-- [Perf: deep-watcher bottleneck](perf-deep-watcher-bottleneck.md) — full-plan deep watchers + devtools overlay eliminated; remaining edit cost is render/layout (rendering rework); benchmarks inside
-- [Perf: devtools sync watcher](perf-devtools-sync-watcher.md) — the add-factory hang is Pinia devtools' deep+sync $subscribe (O(n²) traverse per write), not a calc cascade; benchmarks inside
-- [Perf: deep-watcher bottleneck](perf-deep-watcher-bottleneck.md) — post-diff-commit, 124-factory edits still block ~5s: three full-plan deep watchers + persistence stringify; fix plan inside
+- [Perf: big-plan edit hangs](perf-devtools-sync-watcher.md) — devtools deep+sync watcher and full-plan deep watchers; never add a deep watch over all factories
 - [VNumberInput clamping](vnumberinput-clamping.md) — clamp typed values on entry and remount the field; `:max` swallows the update event
 - [Export/import chain invariants](export-import-chain-invariants.md) — exports are derived from imports, factory IDs must be unique, and a loaded plan won't self-heal unless validation asks for a recalc
 - [Factory status registry](factory-status-registry.md) — adding a status is one array entry; keep the warning tier out of the engine loop and mirror the product-less guard or saved plans change colour
 - [Extraction output multiplier](extraction-output-multiplier.md) — how miner mark + node purity plug into the building-group maths without forking the solver
 - [Raw input assumption](raw-input-assumption.md) — removed entirely; the only survivors are decided by the game data, and misjudging that rule erases shortages silently
-- [Raw Resources Wizard](raw-resources-wizard.md) — why apply is transactional, and the building-group sync dance a created mine needs
+- [Raw Resources Wizard](raw-resources-wizard.md) — why apply is transactional, and why raising a mine's amount must also build the buildings
 - [Game data version cache](game-data-version-cache.md) — bump `dataVersion` every time the data is regenerated, or browsers keep serving the old JSON
 - [Factory icon registry](factory-icon-registry.md) — plans store a bare icon ID we can never migrate; regenerate the registry after a game data change and never rename an ID
-- [Factory groups invariant](factory-groups-invariant.md) — groups ride on the factory (the save payload is a bare Factory[]) and are a sort of the one flat array; both break silently
-- [Client version gate](client-version-gate.md) — the rules the API's version gate must keep, and why build-time constants travel as `VITE_*` rather than a Vite `define`
+- [Factory groups invariant](factory-groups-invariant.md) — groups ride on every member factory and are a sort of the one flat array; both break silently
+- [Client version gate](client-version-gate.md) — exact PROTOCOL_VERSION match or 426; bump only for a wire change; constants travel as `VITE_*`, not a Vite `define`
 - [Game asset tooltips](game-asset-tooltips.md) — why every game image went tooltip-less: VImg eats a `title`, and a three-root component drops it with no warning
 - [Changelog: no word salad](changelog-no-word-salad.md) — release copy states the change and stops; reasons belong in commits, not the changelog
 - [Building group balance tolerance](building-group-balance-tolerance.md) — balanced is a percentage of the item's demand with a ceiling, and changing it has to force a recalc
@@ -49,7 +43,7 @@
 - [prom-client label lifecycle](prom-client-label-lifecycle.md) — seed bounded label sets at zero or panels read "No data"; reset ranked ones or dropped labels report forever
 - [Clock step freezes rate limits](clock-step-freezes-rate-limits.md) — a backwards clock step at boot 429'd the API container unhealthy under express-rate-limit; why @nestjs/throttler closed it, why we run our own throttler storage instead of its, and why it looks exactly like prod drift
 - [Grafana dashboard via API](grafana-dashboard-via-api.md) — `docs/grafana/generate.py` is the source of truth; regenerate and PUT the v2 JSON from the Grafana box with the on-box token, never hand-edit live; ask for SSH first
-- [Renovate automerge is dead](renovate-automerge-blocked-by-ruleset.md) — the "Human review required" ruleset needs one approval, so green Renovate PRs never merge themselves; sweep them in one branch
+- [Renovate automerge works](renovate-automerge-blocked-by-ruleset.md) — the ruleset bypasses Renovate; a green PR that sits is a major, a group or behind main
 - [Nest 12 landed](nest-12-blocked-on-throttler.md) — in since 2026-09-21; the traps are the exports map hiding `@nestjs/common/interfaces` under nodenext and @nestjs/config jumping 4.x to 12.x
 - [E2E concurrency flake](e2e-concurrency-flake.md) — the debounce straddle behind weeks of Playwright failures, why collisions are judged by op id, and why retries are CI-only
 - [Prometheus server config](prometheus-server-config.md) — 180d global retention (not per-target), the unit-file backslash trap, node_exporter, health dashboard; disk alerts are Zabbix

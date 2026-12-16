@@ -2,9 +2,9 @@
 name: nest-12-blocked-on-throttler
 description: Nest 12 landed once @nestjs/throttler 6.6+ peered on it; the leftover traps are Nest 12's exports map hiding `@nestjs/common/interfaces` under nodenext, and @nestjs/config jumping 4.x to 12.x
 metadata:
-  type: project
   volatility: normal
-  lastVerified: 2026-09-21
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 Renovate's `fix(deps): update nest monorepo to v12` (#687) sat red from 2026-09-11 because
@@ -25,7 +25,7 @@ on the 2026-09-21 sweep branch.
 - Throttler 6.6.0 also fixed the cross-client decrement cancellation
   [[clock-step-freezes-rate-limits]] describes; the canary in
   `backend/test/throttler-storage.spec.ts` went red as designed and now pins the fix.
-- `@nestjs/platform-express` 12 pins multer 2.4.0, past the advisory fix the
+- `@nestjs/platform-express` 12 pins multer (2.4.0 then, 2.5.0 at 12.6.3), past the advisory fix the
   `pnpm-workspace.yaml` override existed for, so the override is gone.
 
 **Why:** three of the four surprises look like Nest 12 API changes and none of them is.

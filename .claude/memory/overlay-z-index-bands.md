@@ -2,9 +2,9 @@
 name: overlay-z-index-bands
 description: fixed chrome vs Vuetify overlays — banners sit at 1900 below menus (2000+), toasts at 2600 above dialogs, and why each side was picked
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-09-01
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 Vuetify hands every overlay (menu, dialog, tray) a z-index from 2000 upward, allocated in

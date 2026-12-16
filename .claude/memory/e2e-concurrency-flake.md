@@ -2,9 +2,9 @@
 name: e2e-concurrency-flake
 description: Why the Playwright concurrency test flaked for weeks, how the collision is judged now, and why retries are CI-only
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-09-21
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 Every recurring Playwright failure between 7 and 21 September 2026 was one assertion: the

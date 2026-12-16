@@ -1,45 +1,23 @@
 ---
 name: project-sync-v7-rooms
-description: v0.7.0 realtime rooms sync — built and green on branch claude/sync-mechanism-refactor-7b021b; contract in .claude/plans/sync-v7-realtime-rooms.md, file map and follow-ups here
+description: v0.7.0 realtime rooms sync, merged to main in #674 (2026-09-09); contract in .claude/plans/sync-v7-realtime-rooms.md, file map and follow-ups here
 metadata:
   type: project
   volatility: hot
-  lastVerified: 2026-09-05
+  lastVerified: 2026-12-16
 ---
 
 The v0.7.0 headline feature (version 0.7.0): realtime WebSocket sync with rooms, replacing the
 10-second last-write-wins blob sync, plus a NestJS backend rewrite. The binding contract is
 `.claude/plans/sync-v7-realtime-rooms.md` (revision 9, reconciled with the shipped build).
 
-**Status: shipped for review as PR #620 (opened 2026-08-30) from branch
-`claude/sync-mechanism-refactor-7b021b`; not yet merged. Since 2026-08-31 the PR targets the
-`beta7` integration branch, not `main`.** `beta7` is the v0.7.0 beta line: a group of test
-users validates the sync feature on its Vercel branch preview (previews point at the shared
-preview API) before anything reaches `main` and production. The four CI check workflows listed
-`beta7` beside `main` (since 2026-10-02 they list a generic `beta` branch instead) in their `pull_request`/`push` branch filters; the production deploy
-workflows stay `main`-only on purpose, so merging into `beta7` deploys nothing. Branch
-protection and required checks on `beta7` are not configured (repo settings, owner's call).
-The PR body carries the three
-manual box steps and the deliberate 0.7.0-over-0.8.0 version choice. The e2e CI job's first
-live run happens on that PR. Every task line in the plan is delivered bar the four
-deliberate v0.7.0 follow-ups (history UI, presence beyond an occupancy count, email password
-reset, the v0.7.0 changelog modal). Three adversarial Codex reviews of the finished diff raised
-seven findings between them; all are fixed, and the sections below are what they were. A
-verification pass over the round-two fixes found a further instance of the bulk-replacement
-class and fixed it (the demo-plan button, below). Main has since been merged in (66 commits) and the two guarantees that merge could break were
-restored: see "The merge from main" below. Green as of 2026-09-03, after the preview-testing rounds
-below (load chain, quiet applies, the UI round) and the verification round that closed them:
-backend 512 vitest tests (34 files), common 153 (6), web 3106 unit tests (164 files, 1
-skipped), all measured 2026-09-03 after account token revocation, rebased onto `747d9616`,
-`vue-tsc` clean, root `lint-check` clean (64 pre-existing warnings in `parsing/`, 0 errors), root
-`build` clean, and all 45 Playwright e2e tests passing (the 44th and 45th added in the offline
-conflict round). The whole suite ran twice at full speed
-and once under `E2E_CPU_THROTTLE=6` in the bulk-removal round below; the throttled run is the one
-that earns its keep, and it is the one that found the last real bug in an earlier round.
-The e2e job in CI has never actually run: it is validated locally only, so the first PR is where
-it gets proved.
+**Status: merged.** PR #620 went into the `beta7` integration branch on 2026-09-05 and #674 took
+`beta7` to `main` on 2026-09-09; both branches are gone. The four deliberate follow-ups were history UI,
+presence beyond an occupancy count, email password reset and the changelog modal (the last shipped as
+the What's new deck, #679). The test counts this section once carried were measured 2026-09-03 and
+are history.
 
-Two counting traps in that line, both of which have already misled a pass. The web figure
+Two counting traps, both of which have already misled a pass. The web figure
 includes the 8 files and 129 tests in `web/testing/tdd/`: they are **not** excluded by
 `vite.config.mts`, whose only exclusions are `e2e/**` and `playwright.config.ts`, so they run with
 everything else and are currently all green — [[tdd-specs-fail-intentionally]] describes a state
@@ -103,7 +81,7 @@ every zod-derived type collapses into a wall of unrelated-looking TS errors.
 - Adoption replaces migration: per-login, per-browser, create-only; the legacy blob and the
   shares collection are never rewritten.
 - Offline mode is first-class (manual airplane switch + detection prompt).
-- Caps: **150 factories per room** (2026-09-03, was 300), 10 owned rooms, 25 memberships per
+- Caps: **300 factories per room** (back to 300 in #751, 2026-10-02, after a spell at 150), 10 owned rooms, 25 memberships per
   user. Activity is recorded (who/when per op) but has no UI in v0.7.0.
 - **Invite slugs stay three words from the 72-word list** (2026-09-03). 72³ is 373,248, so a
   determined enumeration finds shared rooms; the throttle on the slug lookup is the accepted
@@ -420,7 +398,7 @@ finished. The boot chain emits the same event with the same counts moments later
 The instant path above landed answering one question for both, and the preview showed the cost:
 a switch to a big tab had nothing to calculate, so it skipped the recalculation (right) and the
 loader with it (wrong). The click produced no movement whatsoever, and then the tab locked up
-for the length of the render. [[rendering-rework-loader-intent]] predicted this exactly — the
+for the length of the render. The rendering-rework note (since retired; shipped as #743) predicted this exactly — the
 75ms stagger is not cosmetic, it paces the render, and it stops being load-bearing only once
 rendering is on-select, which is still not built.
 
@@ -1791,6 +1769,9 @@ client version header.
 
 ## The room cap drops to 150 (2026-09-03)
 
+> Superseded: #751 (2026-10-02) raised it back to 300. `WS_MAX_PAYLOAD_BYTES` is 8MB and
+> `BULK_RESTORE_MAX_BYTES` 6MB today. The sweep-by-grep lesson below still holds.
+
 `CAPS.factoriesPerRoom` was 300 and is now 150. The reason is measured rather than theoretical:
 the client crashes opening plans of 175-250 factories, so a room the server accepts is one no
 client can open, and the server must not hold data the app cannot show. Raising it again is a
@@ -2061,7 +2042,7 @@ somebody else knows it leaves that browser's own stolen copy alive one lever sho
 
 Why any of this exists: the old sync uploaded only the active tab as a bare `Factory[]`
 (dropping tab-level fields) and any client could clobber the account's data. See
-[[project-tab-sync-v2]] for the per-tab prototype this supersedes, [[calc-engine-gotchas]]
+the `tab-sync-v2` branch for the per-tab prototype this supersedes, [[calc-engine-gotchas]]
 before touching the diff/op builder, and [[fontawesome-dynamic-icons]] for the tab-state icons.
 
 How to apply: the plan wins over this summary — read it before changing anything sync-related.

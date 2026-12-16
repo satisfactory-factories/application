@@ -2,10 +2,10 @@
 name: fontawesome-dynamic-icons
 description: Dynamic FA icon swaps need a Vue-owned wrapper element — :class flips on <i> render nothing
 metadata: 
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-09-01
   originSessionId: 18072cbd-acce-416d-82ea-5233fe13a88f
 ---
 

@@ -2,10 +2,10 @@
 name: input-debounce-window
 description: "The shared input debounce restarts per keystroke but its 250ms window is shorter than a normal typing gap, so multi-digit entries commit digit by digit"
 metadata: 
+  volatility: durable
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-08-18
   originSessionId: 5b26ed04-5f17-4172-8f9b-b435c92b4104
   modified: 2026-08-18T00:07:19.796Z
 ---

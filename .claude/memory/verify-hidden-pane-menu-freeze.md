@@ -2,9 +2,9 @@
 name: verify-hidden-pane-menu-freeze
 description: Vuetify menus never settle in a hidden browser pane — inline pointer-events/visibility stick; clear them by hand before hit-testing
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-09-01
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 When the in-app browser pane is hidden (`document.hidden` is true), the page pauses

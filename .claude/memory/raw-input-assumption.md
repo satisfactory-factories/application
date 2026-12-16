@@ -2,6 +2,8 @@
 name: raw-input-assumption
 description: Raw resources are no longer assumed to be supplied — the only exception is decided by the game data, and getting that rule wrong silently erases shortages
 metadata:
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
   originSessionId: 69e1d33d-d5de-48d6-b095-1de878166bc4

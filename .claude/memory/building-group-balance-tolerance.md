@@ -2,10 +2,10 @@
 name: building-group-balance-tolerance
 description: "Why a group set counts as balanced within a percentage rather than a flat 0.1 buildings, and the ceiling on it"
 metadata: 
+  volatility: durable
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-08-15
   originSessionId: 7f5932c3-c5f9-4147-a9ee-2dba74876d56
   modified: 2026-08-15T16:42:07.096Z
 ---

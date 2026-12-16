@@ -23,4 +23,4 @@ Reasons belong in the commit message and in code comments, not in the changelog 
 wants to know what is different, not to be persuaded it was a good idea. Bullets that pack
 several facts into one sentence get split into separate bullets instead of being made longer.
 Match the density of a game patch note. Same rule for slide copy, where it matters more: a slide
-is glanced at, not studied. See [[code-comments]] for the equivalent rule in source.
+is glanced at, not studied. The global `code-comments` rule is the equivalent for source.

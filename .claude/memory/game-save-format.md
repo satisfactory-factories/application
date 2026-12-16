@@ -2,18 +2,17 @@
 name: game-save-format
 description: "How a Satisfactory 1.2 .sav is read, and the traps that make a parse silently wrong rather than loudly broken"
 metadata: 
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: normal
-  lastVerified: 2026-10-15
   originSessionId: 2f384d56-c518-4b8f-935e-a27d6882b8cb
   modified: 2026-08-21T00:06:30.525Z
 ---
 
-`sav2json@1.0.1` cannot read a 1.2 save. It fails in ~3ms on the save header, before it
-decompresses anything. The parser in `web/src/utils/game-save/` is hand-rolled instead. The
-dependency is still in `package.json` only because `utils/world-import/worldParser.ts` imports
-it; it goes when Part 2 deletes that.
+`sav2json@1.0.1` cannot read a 1.2 save. It fails on the save header, before it
+decompresses anything. The parser in `web/src/utils/game-save/` is hand-rolled instead; sav2json
+and `utils/world-import/` were removed in #809.
 
 **The chunk header is 49 bytes and the size fields are not where you would guess.** Magic
 `c1 83 2a 9e`, then a chunk-size int64, then the algorithm byte at offset 16, then the
@@ -86,5 +85,4 @@ Decompression uses the platform `DecompressionStream('deflate')`, so no pako. Fe
 through one. Byte params are typed `SaveBytes` (`Uint8Array<ArrayBuffer>`) because
 `DecompressionStream` and `DataView` both reject the generic `ArrayBufferLike` form.
 
-A 10 MB save inflates to ~180 MB and parses in under a second, but that is worker work; see
-[[calc-engine-gotchas]] for why anything that size stays off the main thread.
+A 10 MB save inflates to ~180 MB and parses in under a second, so it runs in `game-save.worker.ts`, off the main thread.
