@@ -1,24 +1,34 @@
 ---
 name: perf-devtools-sync-watcher
-description: "Root cause of the \"adding a factory hangs\" bug — Pinia devtools installs a deep+sync watcher making calculateFactories O(n²); prod builds unaffected"
-metadata: 
+description: "Why big-plan edits used to hang: devtools' deep+sync watcher and full-plan deep watchers; fixed by clone-run-commit and event-driven persistence. Don't reintroduce either"
+metadata:
   node_type: memory
   type: project
-  originSessionId: 1edcf2db-7646-4b93-8d8b-d62656dc0fb0
+  volatility: durable
+  lastVerified: 2026-12-16
 ---
 
-Investigated 2026-07-21: the massive hang when adding a factory/product on plans (worst on large ones) is **not** a calc-engine cascade — one click runs exactly one `calculateFactories`, and the engine itself is fast (~31ms plain for 72 factories).
+History from July 2026, kept for the two traps that would bring the hang back.
 
-Root cause: when the Vue Devtools extension backend is connected, Pinia's devtools plugin calls `store.$subscribe(cb, { detached: true, flush: 'sync' })`, and `$subscribe` = `watch(() => pinia.state.value[$id], cb, { deep: true, ...opts })`. Result: **every reactive write** inside `calculateFactories` synchronously deep-traverses the entire app-store state (ALL factory tabs) and pushes inspector/timeline updates to the extension → O(writes × state size) ≈ O(n²).
+**Devtools made every write O(plan size).** With Vue Devtools connected, Pinia's plugin calls
+`store.$subscribe(cb, { detached: true, flush: 'sync' })`, a deep watch on the whole store. Every
+reactive write inside `calculateFactories` then deep-traversed every tab, so cost grew roughly
+quadratically with plan size (minutes on a 72-factory plan, measured then; the engine alone took
+milliseconds). `vite-plugin-vue-devtools` injected the same backend into every dev page, so it is
+opt-in via `VITE_DEVTOOLS=true` in `vite.config.mts`. Don't re-enable it unconditionally.
 
-Benchmark (vitest, deep+sync no-op watcher simulating devtools; bench spec kept out of the suite — copy lives in session scratchpad, trivially recreatable):
-- 9 factories: plain 6.7ms → watched 2,896ms (fired 2,430×)
-- 36 factories: plain 13.2ms → watched 52,084ms (fired 10,752×)
-- 72 factories: plain 31.4ms → watched 233,764ms (~4 min, fired 24,228×)
-Real devtools is worse still (per-fire `sendInspectorState` postMessage to the extension). Vue Devtools v7 hooks in even with the panel closed.
+**The fix is clone-run-commit.** `calculateFactory` / `calculateFactories` run the engine on a
+plain clone and `applyDiff` (`utils/factory-management/commit.ts`) writes only real changes back
+through the reactive objects, so a no-op recalc fires no watchers. `factoryUpdated` is emitted only
+for changed factories (plus the directly calculated one). `setFactories` copies `inputs` into
+`previousInputs` rather than aliasing them, or the diff commit corrupts. The dev hook
+`window.__sfWatchCounter` and `web/testing/browser/reactivity.e2e.mjs` measure watcher fires.
 
-Secondary (not the hang): reactive-proxy overhead makes calc ~6× slower than plain even without devtools (192ms vs 31ms @ 72 facs), and `app-store.ts:102`'s deep watcher `JSON.stringify`s all tabs to localStorage once per tick per edit.
+**Full-plan deep watchers were the second hang.** Persistence used to deep-watch and stringify the
+whole plan on every flush. It is now event-driven (`schedulePersist` on `factoryUpdated`,
+`tabEdited`, `calculationsCompleted`) with a 5s compare-and-save interval and `pagehide` /
+`visibilitychange` flushes as the safety net. A new deep watch over all factories brings the
+cost straight back. `Graph.vue` still has one (`watch(factories, ...)`), left for the graph rebuild.
 
-FIXED (branch `perf/reactive-diff-commit`, 2026-07-21): `calculateFactory`/`calculateFactories` now clone-run-commit — engine runs on `structuredClone(toRaw(plan))`, then `applyDiff` (commit.ts) writes only genuine changes back through the reactive objects, preserving identity. No-op recalc = 0 watcher fires (was ~2,400); real edits ≈ 30 fires in-browser (measured via the dev-only `window.__sfWatchCounter` hook in app-store). `factoryUpdated` now only emitted for changed factories (+ always the directly calculated one). Engine-internal nested calls are guarded by a clone-run depth counter — internal code keeps calling the public names. Also fixed `setFactories` aliasing `previousInputs` to `inputs`. Browser harness: `web/testing/browser/reactivity.e2e.mjs`. No per-store devtools opt-out exists in pinia (checked 4.0.2); the clone approach makes it moot.
-
-Also found: `building-groups/common.ts` does top-level `await fetchGameData()` (HTTP), so specs importing it fail in plain `vitest run` unless something serves gameData on :3001 — `setup-vitest.ts` mocks the store loader but not `gameDataService`.
+The rest of the old cost was rendering every factory card at once, which #743 (one factory at a
+time) and #752 (new loader) removed. Related: [[project-graph-rebuild-plan]].

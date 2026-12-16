@@ -35,5 +35,5 @@ the floor governs the release's age and not the package's maturity.
 
 Context7's indexed docs for this library already use the new `@prometheus/client` name in
 its snippets, which is a **third** name and is not published on npm at all. Do not copy
-import lines out of those snippets. See [[context7-index-can-lag]] for the general shape
+import lines out of those snippets. See the global `context7-for-current-docs` rule for the general shape
 of that trap.

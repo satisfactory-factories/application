@@ -6,13 +6,14 @@ A companion `AGENTS.md` exists with project-domain context (factory connections,
 
 ## Repository layout
 
-This is a pnpm workspace (`pnpm-workspace.yaml`) with three packages under `application/`:
+This is a pnpm workspace (`pnpm-workspace.yaml`) with four packages under `application/`:
 
 - **`web/`** — Vue 3 + Vuetify 4 SPA (the planner UI). This is where most work happens.
-- **`backend/`** — Express + Mongoose API for auth and saving/sharing plans. Optional for local dev.
+- **`backend/`** — NestJS + Mongoose API: auth, realtime synced rooms, sharing, metrics. Optional for local dev.
+- **`common/`** — types, zod schemas, caps and the protocol version shared by web and backend.
 - **`parsing/`** — CLI that converts the game's `Docs.json` into the `gameData.json` the frontend consumes.
 
-There is a **single** `pnpm-lock.yaml` at the repo root covering all three packages (`sharedWorkspaceLockfile: true`). Versions shared across packages live in the `catalog:` block of `pnpm-workspace.yaml`. Install one package's deps with `pnpm install --filter <pkg>`; a bare `pnpm install` from any directory installs the whole workspace.
+There is a **single** `pnpm-lock.yaml` at the repo root covering all four packages (`sharedWorkspaceLockfile: true`). Versions shared across packages live in the `catalog:` block of `pnpm-workspace.yaml`. Install one package's deps with `pnpm install --filter <pkg>`; a bare `pnpm install` from any directory installs the whole workspace.
 
 ## Commands
 
@@ -20,7 +21,7 @@ Run from the repo root (`application/`):
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm install` | Install all three packages |
+| `pnpm install` | Install all four packages |
 | `pnpm dev` | Mongo (Docker) + backend + frontend in parallel (web :3000, backend :3001) |
 | `pnpm dev:web` | Frontend only (no Docker needed) — sufficient for most planner work |
 | `pnpm dev:backend` | Mongo + backend only |
@@ -47,13 +48,13 @@ This is the core of the app. Everything else is UI around it.
 - **`factory.ts`** — `calculateFactory()` recomputes one factory through a fixed sequence of layered passes (products → sync state → power → buildings → dependencies → parts → building groups → problems). Order matters and is documented inline; don't reorder passes casually. `calculateFactories()` is "the beating heart" — it runs every factory **twice** (first in `loadMode` to build part metrics, then for real after cross-factory dependencies resolve).
 - Each pass lives in its own file (`products.ts`, `parts.ts`, `dependencies.ts`, `power.ts`, `buildings.ts`, `problems.ts`, `syncState.ts`, `exports.ts`, `inputs.ts`, `satisfaction.ts`, `building-groups/`). Nearly all have a co-located `.spec.ts` — mirror this when adding logic.
 - **Factories are linked by item flows.** A producer's output feeds consumer factories' `inputs`; `dependencies.ts` resolves these and flags imbalances via the `hasProblem` flag rendered in the Vue Flow graph. `flushInvalidRequests()` prunes inputs whose target factory/part no longer exists.
-- The canonical shape is `Factory` in `web/src/interfaces/planner/FactoryInterface.ts`; `newFactory()` in `factory.ts` is the single source of truth for a fresh factory's fields.
+- The canonical shape is `Factory` in `common/src/types/factory.ts` (re-exported by `web/src/interfaces/planner/FactoryInterface.ts`); `newFactory()` in `factory.ts` is the single source of truth for a fresh factory's fields.
 
 ### State (`web/src/stores/`, Pinia)
 
 - **`app-store.ts`** — factories are grouped into `factoryTabs` persisted in `localStorage`. Contains defensive "SAFE MODE" recovery for corrupted tab data. Recalculation flows through here.
 - **`game-data-store.ts`** — loads/caches the versioned `gameData` JSON.
-- **`auth-store.ts`** / **`sync-store.ts`** (+ `stores/sync/`) — talk to the backend for login and plan save/load/share.
+- **`auth-store.ts`**, **`rooms-store.ts`**, **`room-sync-store.ts`** and **`preferences-store.ts`** (+ `src/sync/`) — talk to the backend for login, synced rooms and account settings.
 - Tests mock stores with `@pinia/testing`; update the `.spec.ts` when changing store shape.
 
 ### Backend (`backend/src/`)
@@ -72,7 +73,7 @@ There is a **preview API** at `api-preview.satisfactory-factories.app` that ever
 
 When game recipes/items change, regenerate data via the parser, then:
 1. Copy the parser output to `web/public/gameData_v<version>.json` with a **new** version name.
-2. Bump `dataVersion` in `web/src/config/config.ts` (currently `1.2-08`) — this triggers clients to re-download.
+2. Bump `dataVersion` in `web/src/config/config.ts` (currently `1.2-09`) — this triggers clients to re-download.
 3. Delete the old `web/public/gameData_*.json`.
 
 The version tracks the game's minor version. See `parsing/README.md` for the full parser workflow.

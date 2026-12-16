@@ -1,4 +1,6 @@
 ---
+name: offline-durability
+description: "Content, intent, revision and any unanswered conflict persist as one durable generation, journalled per browser instance; read before touching plan persistence"
 metadata:
   volatility: durable
   lastVerified: 2026-12-16

@@ -2,6 +2,8 @@
 name: raw-resources-wizard
 description: How the Raw Resources Wizard applies changes atomically, and why it must never mutate the live plan
 metadata:
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
   originSessionId: 69e1d33d-d5de-48d6-b095-1de878166bc4
@@ -21,19 +23,9 @@ plan — and the app has no undo. The cost of bypassing `addFactory()` is that t
 ID-collision repair itself (`generateFactoryId(working)` with the whole plan visible); factory IDs
 key every export request, so a collision would cross two factories' wires silently.
 
-**The sync dance when creating a mine is load-bearing.** `addProductToFactory` creates the building
-group immediately on the recipe's *reference* extractor (Mk.1), so setting a Mk.2 afterwards doubles
-the group's output against an unchanged product amount — a brand new mine already reporting a
-building-group mismatch. Measured behaviour:
-
-| `buildingGroupItemSync` | calc origin | outcome for 540/min on Mk.2 normal |
-| --- | --- | --- |
-| false | any | count stays 9, output 1080 — **mismatch** |
-| **true** | **default** | **5 @ 90% = 540, correct** |
-| true | `buildingGroup` | group drives the product up to 1080 |
-
-So: set mark/purity → sync **on** → calculate → sync back **off** (the default mines are created
-with, so a later mark change doesn't rewrite the quantity). Verified stable across repeated recalcs.
+**Sizing a new mine.** Mines start with building-group sync on since #822 (2026-11-03); only wells
+start unsynced. The wizard sizes the group directly (`addSizedExtraction` / `sizeGroupFor`) rather than
+toggling sync around a calculation, which is what it did before #822.
 
 **Placement and the review breakdown are both properties of the run, not of the commit.** New mines
 go to the top of the plan by default (`options.placement`), which rewrites `displayOrder` across
@@ -53,4 +45,4 @@ extraction product rather than bumping a non-extraction one.
 `amountRemaining`, so the number shown in the summary is the number written. Its old `Math.abs`
 would have turned a surplus into production.
 
-**Moving a quantity is not the same as building the buildings.** A mine's `amount` is only a claim; its building groups are what actually digs. Both apply paths raised an existing extraction product's amount and stopped there, and because mines are created *unsynced* by design (users split them across nodes of differing purity, and sync would flatten that) nothing resized the groups. The mine then reported ore it does not dig, that phantom supply entered the parts ledger, and every factory importing from it read green — on the MegaPlan, one mine claimed 880/min of Sulfur from a Mk.2 making 30. Added output now becomes a *new* group copying the mine's existing mark and purity, sized in whole buildings underclocked to hit the figure exactly; existing groups are never touched. Anything else that raises an extraction product (the satisfaction row's Add-to-factory button) owes the same. See [[calc-engine-gotchas]] #10 for why the sizing must land within tolerance.
+**Moving a quantity is not the same as building the buildings.** A mine's `amount` is only a claim; its building groups are what actually digs. Both apply paths raised an existing extraction product's amount and stopped there, and nothing resized the groups (mines were created unsynced until #822). The mine then reported ore it does not dig, that phantom supply entered the parts ledger, and every factory importing from it read green — on the MegaPlan, one mine claimed 880/min of Sulfur from a Mk.2 making 30. Added output now becomes a *new* group copying the mine's existing mark and purity, sized in whole buildings underclocked to hit the figure exactly; existing groups are never touched. Anything else that raises an extraction product (the satisfaction row's Add-to-factory button) owes the same. See [[calc-engine-gotchas]] #10 for why the sizing must land within tolerance.

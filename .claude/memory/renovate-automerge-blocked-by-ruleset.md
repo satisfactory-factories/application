@@ -1,24 +1,21 @@
 ---
 name: renovate-automerge-blocked-by-ruleset
-description: renovate.json says patch/minor automerge, but the "Human review required" ruleset (1 approval) means nothing ever automerges; green Renovate PRs sit until someone merges them
+description: Renovate merges its own green patch/minor PRs (the ruleset bypasses it); a green Renovate PR that sits is a major, a group, or behind main
 metadata:
   type: project
   volatility: normal
-  lastVerified: 2026-09-21
+  lastVerified: 2026-12-16
 ---
 
-`renovate.json` configures automerge for patch and minor updates, and its comments say
-"Patch and minor updates merge themselves once the branch is green". They do not. The
-`Human review required` ruleset on `main` demands one approving review, and Renovate
-cannot approve its own PR, so every Renovate PR waits for a human even when green. On
-2026-09-12 an eslint patch had been green for eight days.
+`renovate.json` automerges patch, minor and pre-1.0 updates once green, and it works: the
+`Human review required` ruleset lists the Renovate app as an always-bypass actor, and since
+2026-10-02 it requires 0 approvals anyway. Renovate has merged its own PRs every month since
+August 2026.
 
-**Why:** the automerge config and the ruleset were added independently and nobody
-noticed they cancel out. The symptom is quiet: no error, the PRs just accumulate.
+An earlier version of this memory (2026-09-21) said the ruleset blocked automerge. That was wrong;
+the eslint patch that sat green for eight days had some other cause.
 
-**How to apply:** when asked to "clear up the dependencies", the fastest route is one
-sweep branch that applies every open Renovate bump at once (see PR #694), rather than
-merging and rebasing them one at a time. Renovate closes its own PRs once the versions
-are current on `main`. If the automerge is ever meant to work, either the ruleset needs
-a bypass for the Renovate app or the automerge config should be removed so the comments
-stop lying. Related: [[renovate-catalog-lockfile-mismatch]].
+**How to apply:** a green Renovate PR that is still open is usually a major, a grouped monorepo
+bump, or behind `main`. Read its status checks before assuming anything is broken. When asked to
+"clear up the dependencies", one sweep branch applying every open bump (as in #694) is still the
+fastest route. Related: [[renovate-catalog-lockfile-mismatch]].

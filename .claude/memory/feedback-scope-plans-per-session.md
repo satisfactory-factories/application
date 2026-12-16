@@ -12,4 +12,4 @@ When a request contains multiple large workstreams, Matt wants them planned as S
 
 **Why:** During the 2026-07-19 sync-rework planning he rejected a combined plan: "it's too big of a scope in one session" — the rendering half was split into its own plan file.
 
-**How to apply:** In plan mode, if the work naturally divides into independently shippable parts, propose splitting into separate plans up front rather than one mega-plan. Also note: he initially asked for instant-save but corrected to a ~2s trailing debounce — sanity-check "do it immediately" style requests against per-keystroke consequences and surface the tradeoff. See [[project-tab-sync-v2]].
+**How to apply:** In plan mode, if the work naturally divides into independently shippable parts, propose splitting into separate plans up front rather than one mega-plan. Also note: he initially asked for instant-save but corrected to a ~2s trailing debounce — sanity-check "do it immediately" style requests against per-keystroke consequences and surface the tradeoff.
