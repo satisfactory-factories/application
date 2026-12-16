@@ -35,7 +35,7 @@ describe('satisfaction', () => {
 
   describe('showSatisfactionItemButton', () => {
     it('should return null if no part was found', () => {
-      expect(showSatisfactionItemButton(mockFactory, 'nonExistentPart', 'addProduct')).toBe(null)
+      expect(showSatisfactionItemButton(mockFactory, 'nonExistentPart', 'addProduct')).toBeNull()
     })
 
     describe('addProduct', () => {
@@ -471,7 +471,7 @@ describe('satisfaction', () => {
       addShortageToFactory(mockFactory, targetFactory, 'SteelPlate', 'SteelPlate', Math.abs(mockFactory.parts.SteelPlate.amountRemaining))
       calculateFactories(factories, gameData)
 
-      expect(targetFactory.products.length).toBe(1)
+      expect(targetFactory.products).toHaveLength(1)
       expect(targetFactory.products[0].id).toBe('SteelPlate')
       expect(targetFactory.products[0].amount).toBe(shortage)
       expect(getInput(mockFactory, 'SteelPlate').amount).toBe(shortage)
@@ -499,9 +499,9 @@ describe('satisfaction', () => {
       addShortageToFactory(mockFactory, targetFactory, 'SteelPlate', 'SteelPlate', Math.abs(mockFactory.parts.SteelPlate.amountRemaining))
       calculateFactories(factories, gameData)
 
-      expect(targetFactory.products.length).toBe(1)
+      expect(targetFactory.products).toHaveLength(1)
       expect(targetFactory.products[0].amount).toBe(10 + shortage)
-      expect(mockFactory.inputs.length).toBe(1)
+      expect(mockFactory.inputs).toHaveLength(1)
       expect(getInput(mockFactory, 'SteelPlate').amount).toBe(10 + shortage)
       expect(mockFactory.parts.SteelPlate.satisfied).toBe(true)
     })

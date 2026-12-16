@@ -22,7 +22,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Biomass Burner (Wood)');
             expect(recipe.ingredients[0].part).toBe('Wood');
             expect(recipe.ingredients[0].perMin).toBe(18);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorbiomass');
             expect(recipe.building.power).toBe(30);
         });
@@ -33,7 +33,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Biomass Burner (Packaged Liquid Biofuel)');
             expect(recipe.ingredients[0].part).toBe('PackagedBiofuel');
             expect(recipe.ingredients[0].perMin).toBe(2.4);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorbiomass');
             expect(recipe.building.power).toBe(30);
         });
@@ -46,7 +46,7 @@ describe('Power Parsing', () => {
             expect(recipe.ingredients[0].perMin).toBe(15);
             expect(recipe.ingredients[1].part).toBe('Water');
             expect(recipe.ingredients[1].perMin).toBe(45);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorcoal');
             expect(recipe.building.power).toBe(75)
         })
@@ -58,7 +58,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Fuel-Powered Generator (Liquid Biofuel)');
             expect(recipe.ingredients[0].part).toBe('LiquidBiofuel');
             expect(recipe.ingredients[0].perMin).toBe(20);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorfuel');
             expect(recipe.building.power).toBe(250);
         })
@@ -68,7 +68,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Fuel-Powered Generator (Fuel)');
             expect(recipe.ingredients[0].part).toBe('LiquidFuel');
             expect(recipe.ingredients[0].perMin).toBe(20);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorfuel');
             expect(recipe.building.power).toBe(250);
         })
@@ -78,7 +78,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Fuel-Powered Generator (Turbofuel)');
             expect(recipe.ingredients[0].part).toBe('LiquidTurboFuel');
             expect(recipe.ingredients[0].perMin).toBe(7.5);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorfuel');
             expect(recipe.building.power).toBe(250);
         })
@@ -88,7 +88,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Fuel-Powered Generator (Rocket Fuel)');
             expect(recipe.ingredients[0].part).toBe('RocketFuel');
             expect(recipe.ingredients[0].perMin).toBe(4.166666666666667);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorfuel');
             expect(recipe.building.power).toBe(250);
         })
@@ -98,7 +98,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Fuel-Powered Generator (Ionized Fuel)');
             expect(recipe.ingredients[0].part).toBe('IonizedFuel');
             expect(recipe.ingredients[0].perMin).toBe(3);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatorfuel');
             expect(recipe.building.power).toBe(250);
         })
@@ -142,7 +142,7 @@ describe('Power Parsing', () => {
             expect(recipe.displayName).toBe('Nuclear Power Plant (Ficsonium Fuel Rod)');
             expect(recipe.ingredients[0].part).toBe('FicsoniumFuelRod');
             expect(recipe.ingredients[0].perMin).toBe(1);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('generatornuclear');
             expect(recipe.building.power).toBe(2500);
         })
@@ -160,7 +160,7 @@ describe('Power Parsing', () => {
 
                 expect(recipe.displayName).toBe(expected.displayName);
                 expect(recipe.ingredients).toEqual([]);
-                expect(recipe.byproduct).toBe(null);
+                expect(recipe.byproduct).toBeNull();
                 expect(recipe.building.name).toBe('geothermalgenerator');
                 expect(recipe.building.power).toBe(expected.power);
                 expect(recipe.building.minPower).toBe(expected.minPower);
@@ -174,7 +174,7 @@ describe('Power Parsing', () => {
 
             expect(recipe.displayName).toBe('Alien Power Augmenter');
             expect(recipe.ingredients).toEqual([]);
-            expect(recipe.byproduct).toBe(null);
+            expect(recipe.byproduct).toBeNull();
             expect(recipe.building.name).toBe('alienpoweraugmenter');
             expect(recipe.building.power).toBe(500);
             expect(recipe.boost).toEqual({
@@ -287,7 +287,7 @@ describe('Power Parsing', () => {
             }).not.toThrow();
 
             // The known fuel should produce a recipe; the missing one should be skipped
-            expect(recipes!.length).toBe(1);
+            expect(recipes!).toHaveLength(1);
             expect(recipes![0].ingredients[0].part).toBe('KnownFuel');
 
             // Verify the warning was emitted for the missing part

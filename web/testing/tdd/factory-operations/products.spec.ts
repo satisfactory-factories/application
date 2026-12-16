@@ -39,7 +39,7 @@ describe('TDD: FAC-PROD: Factory Products', () => {
       // Mirrors addEmptyProduct in ProductsAndPower.vue
       addProductToFactory(emptyFactory, { id: '', amount: 1 })
 
-      expect(emptyFactory.products.length).toBe(1)
+      expect(emptyFactory.products).toHaveLength(1)
       expect(emptyFactory.products[0].id).toBe('')
       expect(emptyFactory.products[0].recipe).toBe('')
     })
@@ -67,12 +67,12 @@ describe('TDD: FAC-PROD: Factory Products', () => {
 
   describe('FAC-PROD-CD: deletion', () => {
     test('FAC-PROD-CD-3: Deleting a product removes it from the factory', async () => {
-      expect(factory.products.length).toBe(1)
+      expect(factory.products).toHaveLength(1)
 
       deleteItem(0, ItemType.Product, factory)
       calculateFactories([factory], gameData)
 
-      expect(factory.products.length).toBe(0)
+      expect(factory.products).toHaveLength(0)
       expect(factory.parts.IronIngot?.amountSupplied).toBeUndefined()
     })
 

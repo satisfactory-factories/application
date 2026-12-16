@@ -101,7 +101,7 @@ describe('buildingGroupsCommon', async () => {
 
         const group = product.buildingGroups[1]
 
-        expect(product.buildingGroups.length).toBe(2)
+        expect(product.buildingGroups).toHaveLength(2)
         expect(group.buildingCount).toBe(1)
 
         // Parts: 150 across 5 required buildings = 30 per building
@@ -120,7 +120,7 @@ describe('buildingGroupsCommon', async () => {
 
         const group = powerProducer.buildingGroups[0]
 
-        expect(powerBuildingGroups.length).toBe(1)
+        expect(powerBuildingGroups).toHaveLength(1)
         expect(group.type).toBe(ItemType.Power)
         expect(group.buildingCount).toBe(4)
         expect(group.overclockPercent).toBe(100)
@@ -166,7 +166,7 @@ describe('buildingGroupsCommon', async () => {
           expect(group1.overclockPercent).toBe(91.6667) // 6 * 0.916667 = 5.5
         })
 
-        it('should apply an underclock to the group if the building count is not whole', () => {
+        it('should apply an underclock to the group if the building count is not whole (5.7)', () => {
           product.buildingRequirements.amount = 5.7
 
           syncBuildingGroups(product, ItemType.Product, mockFactory)
@@ -1155,7 +1155,7 @@ describe('buildingGroupsCommon', async () => {
   describe('deleteBuildingGroup', () => {
     it('should prevent deleting the only group remaining', () => {
       deleteBuildingGroup(product, product.buildingGroups[0])
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     it('should delete a building group', () => {
@@ -1164,7 +1164,7 @@ describe('buildingGroupsCommon', async () => {
       const group2Id = product.buildingGroups[1].id
 
       deleteBuildingGroup(product, product.buildingGroups[0])
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroups[0].id).toBe(group2Id)
     })
 
@@ -1173,7 +1173,7 @@ describe('buildingGroupsCommon', async () => {
       expect(product.buildingGroupItemSync).toBe(false)
 
       deleteBuildingGroup(product, product.buildingGroups[0])
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroupItemSync).toBe(false)
     })
   })

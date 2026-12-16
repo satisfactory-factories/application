@@ -21,7 +21,7 @@ describe('315 Scenario Plan', () => {
 
   describe('Aluminium Processing', () => {
     it('should have the correct products', () => {
-      expect(aluminiumPartsFac.products.length).toBe(2)
+      expect(aluminiumPartsFac.products).toHaveLength(2)
       expect(aluminiumPartsFac.products[0].id).toBe('AluminumPlateReinforced')
       expect(aluminiumPartsFac.products[0].amount).toBe(10)
       expect(aluminiumPartsFac.products[0].recipe).toBe('HeatSink')
@@ -32,7 +32,7 @@ describe('315 Scenario Plan', () => {
     // #315 originally removed the third import, of Copper Ingots from a factory that only imports
     // them. Since #46 any factory can pass on what it imports, so that import now stands.
     it('should contain the correct inputs', () => {
-      expect(aluminiumPartsFac.inputs.length).toBe(3)
+      expect(aluminiumPartsFac.inputs).toHaveLength(3)
       expect(aluminiumPartsFac.inputs[0]).toEqual({
         factoryId: copperIngots.id,
         outputPart: 'CopperIngot',

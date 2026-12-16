@@ -70,7 +70,7 @@ describe('router', () => {
       // setupLayouts nests each page under the layout component, so a page
       // route matches two records: the layout wrapper and the page itself.
       const resolved = router.resolve('/parts')
-      expect(resolved.matched.length).toBe(2)
+      expect(resolved.matched).toHaveLength(2)
     })
   })
 

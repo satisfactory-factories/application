@@ -112,7 +112,7 @@ describe('TDD: BG-I-E-POW: Power Producer Building Groups', () => {
         expect(producer.building).toBe('generatorcoal')
         expect(producer.recipe).toBe('GeneratorCoal_Coal')
         // Building groups should have been reset to a single group @ 1 building
-        expect(producer.buildingGroups.length).toBe(1)
+        expect(producer.buildingGroups).toHaveLength(1)
         expect(producer.buildingGroups[0].buildingCount).toBe(1)
       })
 
@@ -131,7 +131,7 @@ describe('TDD: BG-I-E-POW: Power Producer Building Groups', () => {
 
         expect(producer.recipe).toBe('GeneratorFuel_LiquidBiofuel')
         // Building groups should have been reset to a single group @ 1 building
-        expect(producer.buildingGroups.length).toBe(1)
+        expect(producer.buildingGroups).toHaveLength(1)
         expect(producer.buildingGroups[0].buildingCount).toBe(1)
       })
     })
@@ -201,7 +201,7 @@ describe('TDD: BG-I-E-POW: Power Producer Building Groups', () => {
 
         const addBuildingGroupButton = subject.find(`[id="${factory.id}-add-building-group"]`)
         await addBuildingGroupButton.trigger('click')
-        expect(producer.buildingGroups.length).toBe(2)
+        expect(producer.buildingGroups).toHaveLength(2)
 
         // Adding a 2nd group auto-disables sync — re-enable it for the rebalance test
         producer.buildingGroupItemSync = true
@@ -255,7 +255,7 @@ describe('TDD: BG-I-E-POW: Power Producer Building Groups', () => {
         // Add a second group
         const addBuildingGroupButton = subject.find(`[id="${factory.id}-add-building-group"]`)
         await addBuildingGroupButton.trigger('click')
-        expect(producer.buildingGroups.length).toBe(2)
+        expect(producer.buildingGroups).toHaveLength(2)
 
         // Adding a 2nd group auto-disables sync — re-enable it for the rebalance test
         producer.buildingGroupItemSync = true

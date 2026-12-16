@@ -48,6 +48,7 @@
     "eslint": "catalog:",
     "eslint-import-resolver-typescript": "catalog:",
     "eslint-plugin-import-x": "catalog:",
+    "eslint-plugin-sonarjs": "catalog:",
     "globals": "^17.7.0",
     "jsonwebtoken": "^9.0.3",
     "mongodb-memory-server": "catalog:",

@@ -267,7 +267,7 @@ describe('raw wizard', async () => {
         // The group that was already there is the user's, and stays exactly as they left it.
         expect(product.buildingGroups[0].buildingCount).toBe(1)
         expect(product.buildingGroups[0].overclockPercent).toBe(100)
-        expect(product.buildingGroups.length).toBe(2)
+        expect(product.buildingGroups).toHaveLength(2)
         expect(result.find(f => f.name === 'Iron Mine')!.hasProblem).toBe(false)
       })
 

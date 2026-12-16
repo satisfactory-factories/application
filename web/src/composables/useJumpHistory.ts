@@ -75,6 +75,7 @@ const GENERATED_ID = /^(input-|v-|menu-|tooltip-)/
 
 // Entries from an earlier page load are still in the browser's history, but the places they
 // named went with that page. Scoping ids to this load stops one of them matching a new place.
+// eslint-disable-next-line sonarjs/pseudo-random -- a history label, not a secret.
 const loadToken = Math.random().toString(36).slice(2, 8)
 let counter = 0
 const nextId = () => `${loadToken}-${++counter}`

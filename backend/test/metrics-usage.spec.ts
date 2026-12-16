@@ -359,7 +359,7 @@ describe('the database-backed usage metrics', () => {
 
       const labels = labelValues(await scrape(), 'sf_room_factories', 'room_id')
 
-      expect(labels.length).toBe(METRICS_TOP_N)
+      expect(labels).toHaveLength(METRICS_TOP_N)
     })
 
     it('drops a room that has fallen out of the top N', async () => {
@@ -630,7 +630,7 @@ describe('the database-backed usage metrics', () => {
     it(`exports at most ${METRICS_TOP_N} links however many exist`, async () => {
       for (let index = 0; index < METRICS_TOP_N + 8; index++) await seedShare({ views: index + 1 })
 
-      expect(labelValues(await scrape(), 'sf_share_opens', 'share_id').length).toBe(METRICS_TOP_N)
+      expect(labelValues(await scrape(), 'sf_share_opens', 'share_id')).toHaveLength(METRICS_TOP_N)
     })
 
     it('drops a link that has fallen out of the top N', async () => {
@@ -691,7 +691,7 @@ describe('the database-backed usage metrics', () => {
     it(`exports at most ${METRICS_TOP_N} rooms however many exist`, async () => {
       for (let index = 0; index < METRICS_TOP_N + 8; index++) await seedRoom(1, { revision: index + 1 })
 
-      expect(labelValues(await scrape(), 'sf_room_edits', 'room_id').length).toBe(METRICS_TOP_N)
+      expect(labelValues(await scrape(), 'sf_room_edits', 'room_id')).toHaveLength(METRICS_TOP_N)
     })
   })
 
@@ -759,7 +759,7 @@ describe('the database-backed usage metrics', () => {
         for (let members = 0; members <= index; members++) await join(room.roomId, 'member')
       }
 
-      expect(labelValues(await scrape(), 'sf_room_collaborators', 'room_id').length).toBe(METRICS_TOP_N)
+      expect(labelValues(await scrape(), 'sf_room_collaborators', 'room_id')).toHaveLength(METRICS_TOP_N)
     })
   })
 
@@ -869,7 +869,7 @@ describe('the database-backed usage metrics', () => {
       }
 
       const body = await scrape()
-      expect(labelValues(body, 'sf_user_rooms', 'username').length).toBe(METRICS_TOP_N)
+      expect(labelValues(body, 'sf_user_rooms', 'username')).toHaveLength(METRICS_TOP_N)
       expect(sample(body, 'sf_user_rooms', 'username="early"')).toBeUndefined()
     })
   })
@@ -904,8 +904,8 @@ describe('the database-backed usage metrics', () => {
 
       const body = await scrape()
 
-      expect(labelValues(body, 'sf_user_edits', 'username').length).toBe(METRICS_TOP_N)
-      expect(labelValues(body, 'sf_user_factories', 'username').length).toBe(METRICS_TOP_N)
+      expect(labelValues(body, 'sf_user_edits', 'username')).toHaveLength(METRICS_TOP_N)
+      expect(labelValues(body, 'sf_user_factories', 'username')).toHaveLength(METRICS_TOP_N)
     })
 
     it('stops exporting an editor who has fallen out of the top N', async () => {

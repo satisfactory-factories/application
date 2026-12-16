@@ -221,7 +221,8 @@
   const ghost = computed(() => isGhost(props.factory))
   const ghostHint = computed(() => {
     const age = ghostAgeLabel(props.factory)
-    return `Ghost factory ${age === 'today' ? 'since today' : `for ${age}`}: left out of the plan's totals`
+    const since = age === 'today' ? 'since today' : 'for ' + age
+    return `Ghost factory ${since}: left out of the plan's totals`
   })
 
   const rowClass = computed(() => ({

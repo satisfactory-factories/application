@@ -83,7 +83,7 @@ describe('custom buildings', () => {
     it('should add a custom building with a count of one by default', () => {
       addCustomBuildingToFactory(factory, { building: 'radartower' })
 
-      expect(factory.customBuildings.length).toBe(1)
+      expect(factory.customBuildings).toHaveLength(1)
       expect(factory.customBuildings[0].building).toBe('radartower')
       expect(factory.customBuildings[0].amount).toBe(1)
       expect(factory.customBuildings[0].displayOrder).toBe(0)

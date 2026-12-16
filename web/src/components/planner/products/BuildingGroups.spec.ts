@@ -99,7 +99,7 @@ describe('Component: BuildingGroups', () => {
 
     it('groups should be correct when a product has been freshly added', async () => {
       // Building group check
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(buildingGroup.buildingCount).toBe(1)
       expect(buildingGroupCount.attributes('value')).toBe('1')
       expect(buildingGroup.overclockPercent).toBe(100)
@@ -629,7 +629,7 @@ describe('Component: BuildingGroups', () => {
 
         await deleteButton.trigger('click')
 
-        expect(product.buildingGroups.length).toBe(1)
+        expect(product.buildingGroups).toHaveLength(1)
         expect(product.buildingGroups[0].id).toBe(expectedGroupId)
         expect(expectedGroupBuildingCount.exists()).toBe(true)
       })
@@ -743,7 +743,7 @@ describe('Component: BuildingGroups', () => {
         expect(nuclearWasteAmount.attributes('value')).toBe(String(newBuildingGroup.parts.NuclearWaste))
 
         // Expect there to only be one count of nuclear waste, it should not have multiple elements of the same ID
-        expect(subject.findAll(`[id="${factory.id}-${newBuildingGroup.id}-parts-NuclearWaste-amount"]`).length).toBe(1)
+        expect(subject.findAll(`[id="${factory.id}-${newBuildingGroup.id}-parts-NuclearWaste-amount"]`)).toHaveLength(1)
       })
 
       it('should display power production', () => {

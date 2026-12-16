@@ -72,7 +72,7 @@ describe('GET /metrics: who is allowed to ask', () => {
     ['the wrong token', `Bearer ${TOKEN}-nope`],
     ['a prefix of the right token', `Bearer ${TOKEN.slice(0, 8)}`],
     ['the token without the Bearer scheme', TOKEN],
-    ['basic auth', `Basic ${Buffer.from(`x:${TOKEN}`).toString('base64')}`],
+    ['basic auth', `Basic ${Buffer.from('x:' + TOKEN).toString('base64')}`],
     ['an empty bearer', 'Bearer '],
   ])('401s with %s', async (_label, header) => {
     const response = await request(context.app.getHttpServer())

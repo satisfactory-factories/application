@@ -35,7 +35,7 @@ describe('dependencies', () => {
         updateDependency(mockFactory, mockDependantFactory, input)
       }).not.toThrow()
 
-      expect(mockDependantFactory.dependencies.requests[mockFactory.id].length).toBe(1)
+      expect(mockDependantFactory.dependencies.requests[mockFactory.id]).toHaveLength(1)
 
       expect(mockDependantFactory.dependencies.requests[mockFactory.id][0].part).toBe('IronIngot')
     })
@@ -47,7 +47,7 @@ describe('dependencies', () => {
         amount: 900,
       }
 
-      expect(updateDependency(mockFactory, mockDependantFactory, input)).toBe(undefined)
+      expect(updateDependency(mockFactory, mockDependantFactory, input)).toBeUndefined()
     })
 
     it('should return undefined if adding a dependency if one already exists', () => {
@@ -62,8 +62,8 @@ describe('dependencies', () => {
         amount: 900,
       }
 
-      expect(updateDependency(mockFactory, mockDependantFactory, input)).toBe(undefined)
-      expect(updateDependency(mockFactory, mockDependantFactory, input2)).toBe(undefined)
+      expect(updateDependency(mockFactory, mockDependantFactory, input)).toBeUndefined()
+      expect(updateDependency(mockFactory, mockDependantFactory, input2)).toBeUndefined()
     })
 
     it('should update the dependency if one exists with a new amount', () => {
@@ -149,7 +149,7 @@ describe('dependencies', () => {
 
       addInputToFactory(mockDependantFactory, input)
       calculateAllDependencies(factories, gameData, true) // Has to be true otherwise imports get removed due to no parts
-      expect(mockFactory.dependencies.requests[mockDependantFactory.id].length).toBe(1)
+      expect(mockFactory.dependencies.requests[mockDependantFactory.id]).toHaveLength(1)
       expect(mockFactory.dependencies.requests[mockDependantFactory.id][0].part).toBe('IronIngot')
     })
 
@@ -194,13 +194,13 @@ describe('dependencies', () => {
 
       mockDependantFactory.inputs.push(input)
       // It should have force added the input.
-      expect(mockDependantFactory.inputs.length).toBe(1)
+      expect(mockDependantFactory.inputs).toHaveLength(1)
 
       calculateAllDependencies(factories, gameData) // Note not true on purpose here to test the factory not existing, parts are not involved.
       // TODO: console.error should be called
 
       // The invalid input should be removed.
-      expect(mockDependantFactory.inputs.length).toBe(0)
+      expect(mockDependantFactory.inputs).toHaveLength(0)
       // Ensure no factories have any dependencies
       expect(mockFactory.dependencies.requests).toEqual({})
       expect(mockDependantFactory.dependencies.requests).toEqual({})
@@ -385,10 +385,10 @@ describe('dependencies', () => {
 
       // Assume the tests work and the dependency is added
       // Now check if the dependant is removed
-      expect(mockFactory.dependencies.requests[mockFactory.id]).toBe(undefined)
+      expect(mockFactory.dependencies.requests[mockFactory.id]).toBeUndefined()
 
       // And also check if the input has been filtered from the dependant
-      expect(mockDependantFactory.inputs.length).toBe(0)
+      expect(mockDependantFactory.inputs).toHaveLength(0)
     })
 
     // GH: #398
@@ -412,7 +412,7 @@ describe('dependencies', () => {
 
       // No factory should still hold requests keyed by the deleted factory's ID
       factories.forEach(fac => {
-        expect(fac.dependencies.requests[factory.id]).toBe(undefined)
+        expect(fac.dependencies.requests[factory.id]).toBeUndefined()
       })
 
       // And the user should not have been told their data is corrupted
@@ -451,10 +451,10 @@ describe('dependencies', () => {
 
       calculateFactories(factories, gameData)
 
-      expect(factory1.parts.IronIngot).toBe(undefined) // This ensures that we haven't got it as an import anymore
+      expect(factory1.parts.IronIngot).toBeUndefined() // This ensures that we haven't got it as an import anymore
       expect(factory1.parts.CopperIngot.exportable).toBe(true)
-      expect(factory1.products.length).toBe(1)
-      expect(factory2.inputs.length).toBe(1) // NOT 2
+      expect(factory1.products).toHaveLength(1)
+      expect(factory2.inputs).toHaveLength(1) // NOT 2
       expect(getInput(factory2, 'CopperIngot').outputPart).toBe('CopperIngot')
 
       const foundInvalidInput = getInput(factory2, 'IronIngot')
@@ -500,8 +500,8 @@ describe('dependencies', () => {
       calculateFactory(factoryC, factories, gameData)
 
       // Dependency metrics checks
-      expect(factoryA.dependencies.requests[factoryC.id]).toBe(undefined)
-      expect(factoryA.dependencies.metrics.CompactedCoal).toBe(undefined)
+      expect(factoryA.dependencies.requests[factoryC.id]).toBeUndefined()
+      expect(factoryA.dependencies.metrics.CompactedCoal).toBeUndefined()
       expect(factoryA.dependencies.metrics).toEqual({})
       expect(factoryB.dependencies.requests[factoryC.id]).toEqual([{
         requestingFactoryId: factoryC.id,

@@ -17,7 +17,7 @@ describe('269 Scenario Plan', () => {
 
   describe('Fuel Fac', () => {
     it('should have 2 power producers', () => {
-      expect(fuelFac.powerProducers.length).toBe(2)
+      expect(fuelFac.powerProducers).toHaveLength(2)
     })
 
     it('should have the correct amount of power per generator group', () => {
@@ -31,7 +31,7 @@ describe('269 Scenario Plan', () => {
         amount: 8,
         powerProduced: 2000, // #269 meant it was 1000, not 2000.
       })
-      expect(Object.keys(fuelFac.buildingRequirements).length).toBe(1)
+      expect(Object.keys(fuelFac.buildingRequirements)).toHaveLength(1)
     })
   })
 })

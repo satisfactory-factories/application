@@ -142,7 +142,8 @@ const readNodes = (objects: SaveObject[]) => {
     if (purity) purityOverrides++
     if (!resource) continue
 
-    const tally = (nodes[resource] ??= emptyCounts())[kind]
+    nodes[resource] ??= emptyCounts()
+    const tally = nodes[resource][kind]
     tally.total++
     // The purity half may be absent even here. Counting it as normal would be a guess, so the
     // baseline split for that resource stands instead.
@@ -169,7 +170,8 @@ const readProgression = (objects: SaveObject[]): WorldSnapshot['progression'] =>
   for (const match of matchAllAfter(asText(manager.data), 'mPurchasedSchematics', SCHEMATIC)) {
     const folder = match[1].replace(/\/$/, '') || 'Root'
     const name = match[2]
-    ;(progression.schematicsByFolder[folder] ??= []).push(name)
+    progression.schematicsByFolder[folder] ??= []
+    progression.schematicsByFolder[folder].push(name)
 
     const milestone = name.match(MILESTONE)
     if (milestone) {

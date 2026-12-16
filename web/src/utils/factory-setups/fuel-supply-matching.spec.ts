@@ -64,7 +64,7 @@ describe('Fuel supply matching template', () => {
       expect(factory.powerProducers[0].powerProduced).toBe(5000)
       expect(factory.parts.LiquidFuel.amountRemaining).toBe(0)
       expect(factory.parts.LiquidFuel.satisfied).toBe(true)
-      expect(shouldShowFuelFix(factory.powerProducers[0], factory, gameData)).toBe(null)
+      expect(shouldShowFuelFix(factory.powerProducers[0], factory, gameData)).toBeNull()
     }
   })
 })
