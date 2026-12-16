@@ -2,9 +2,9 @@
 name: prom-client-label-lifecycle
 description: A prom-client gauge publishes a label set only after it is set, and remembers it forever once it has been; bounded labels must be seeded at zero and top-N labels must be reset
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-09-17
+  lastVerified: 2026-12-16
+  type: project
   lastUsed: 2026-09-24
   useCount: 1
 ---

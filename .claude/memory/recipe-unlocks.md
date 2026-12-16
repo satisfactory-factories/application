@@ -2,10 +2,10 @@
 name: recipe-unlocks
 description: "How a loaded save decides which recipes and buildings are locked: the id mapping traps, why it is one tab field, and how the status chips read it"
 metadata:
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: normal
-  lastVerified: 2026-10-15
   originSessionId: d28e2716-3a09-4782-a1ed-106ce4e75bd2
   modified: 2026-10-15T15:48:05.284Z
 ---

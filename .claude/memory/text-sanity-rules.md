@@ -2,9 +2,9 @@
 name: text-sanity-rules
 description: Names, notes and task titles pass one shared rulebook (common/src/text-rules.ts) in the planner and on the server; old text is repaired on load, never refused
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-10-02
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 User-written text (factory, group and plan names, notes, task titles) goes through

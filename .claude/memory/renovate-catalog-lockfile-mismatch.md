@@ -2,6 +2,8 @@
 name: renovate-catalog-lockfile-mismatch
 description: Why sharedWorkspaceLockfile must stay true — Renovate catalog bumps break CI without it
 metadata: 
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
   originSessionId: 523b0cee-f9ca-4574-8cb3-ec2e2cb7ad04
@@ -19,7 +21,7 @@ While the repo had per-package lockfiles (`sharedWorkspaceLockfile: false`, unti
 that root file was a 9-line stub, so every `catalog:` bump shipped as a one-file diff to
 `pnpm-workspace.yaml` and failed **all four** CI checks on `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`
 — not just the Docker build, because pnpm defaults `frozen-lockfile` to true when it detects
-CI. Deterministic, but only for the seven catalogued packages, so it read as flaky.
+CI. Deterministic, but only for the catalogued packages (seven then, eleven by 2026-12), so it read as flaky.
 
 **Why it matters now:** the fix was to consolidate onto one root lockfile, which only works
 because Renovate's blind spot *is* the per-package files. If anyone flips

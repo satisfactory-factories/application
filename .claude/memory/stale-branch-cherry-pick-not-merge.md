@@ -2,9 +2,9 @@
 name: stale-branch-cherry-pick-not-merge
 description: A branch that predates a squash-merged release cannot be merged forward; cherry-pick its unique commits onto fresh main instead
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-08-21
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 This repo is trunk-based and lands PRs as **squash** merges. So when a long-lived branch has

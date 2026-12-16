@@ -2,10 +2,10 @@
 name: clock-step-freezes-rate-limits
 description: "A backwards clock step at boot froze express-rate-limit windows in the future, so the 30s Docker healthcheck alone 429'd the API container unhealthy; @nestjs/throttler closed that path and our own storage closed the two defects left in its, and the incident is worth keeping because it presents identically to deployment drift"
 metadata:
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-09-21
 ---
 
 ## What happened

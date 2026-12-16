@@ -2,6 +2,8 @@
 name: game-data-version-cache
 description: "Regenerating gameData without bumping dataVersion leaves every existing browser on stale data — including mine, mid-branch"
 metadata: 
+  volatility: normal
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
   originSessionId: 69e1d33d-d5de-48d6-b095-1de878166bc4

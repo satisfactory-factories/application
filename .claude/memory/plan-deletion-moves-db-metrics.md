@@ -2,16 +2,16 @@
 name: plan-deletion-moves-db-metrics
 description: "A cliff in synced factories or factories-per-plan is usually plan deletion, and a deleted plan leaves no trace to identify it afterwards"
 metadata:
+  volatility: durable
+  lastVerified: 2026-12-16
   node_type: memory
   type: project
-  volatility: durable
-  lastVerified: 2026-10-04
   originSessionId: 8b28c3c9-15e1-4d1a-b032-3398d532fbed
   modified: 2026-10-04T01:37:22.873Z
 ---
 
 The database-backed gauges (`sf_room_factories_total`, `sf_rooms_total`, `sf_room_revisions`)
-are sums over live rooms, recomputed every scrape. A restart or a client version gate cannot
+are sums over live rooms, recomputed on a scrape at most every 15s (`METRICS_CACHE_MS`). A restart or a client version gate cannot
 move them. A sudden drop means rooms really lost content or left the live set.
 
 - **Edits falling at the same moment is the tell for deletion.** Editing only ever raises

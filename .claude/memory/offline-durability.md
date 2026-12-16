@@ -1,8 +1,8 @@
 ---
 metadata:
-  type: project
   volatility: durable
-  lastVerified: 2026-09-06
+  lastVerified: 2026-12-16
+  type: project
 ---
 
 # Offline durability: one durable generation, per browser instance
