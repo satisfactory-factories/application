@@ -2,7 +2,6 @@ import { ParserRecipe } from "./interfaces/ParserRecipe";
 import { ParserPart, ParserItemDataInterface, ParserRawResource } from "./interfaces/ParserPart";
 import {
   blacklist,
-  whitelist,
   isFluid,
   isFicsmas,
   getPartName,

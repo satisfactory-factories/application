@@ -210,7 +210,7 @@ describe('TDD: BG-E-AB-PROD: Building Groups: Action Buttons (Products)', () => 
       await vi.advanceTimersByTimeAsync(100)
 
       // A new group should have been created and the remainder applied, making it balanced.
-      expect(product.buildingGroups.length).toBe(groupsBefore + 1)
+      expect(product.buildingGroups).toHaveLength(groupsBefore + 1)
       expect(subject.text()).toContain('Balanced')
     })
 

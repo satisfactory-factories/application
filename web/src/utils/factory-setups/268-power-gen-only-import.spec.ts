@@ -17,7 +17,7 @@ describe('268 Scenario Plan', () => {
 
   describe('Fuel Fac', () => {
     it('should have a product', () => {
-      expect(fuelFac.products.length).toBe(1)
+      expect(fuelFac.products).toHaveLength(1)
       expect(fuelFac.products[0].id).toBe('LiquidFuel')
       expect(fuelFac.products[0].amount).toBe(100)
       expect(fuelFac.products[0].recipe).toBe('LiquidFuel')

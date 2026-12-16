@@ -1,0 +1,17 @@
+{
+  "src/common.ts": {
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  },
+  "src/parts.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/recipes.ts": {
+    "sonarjs/super-linear-regex": {
+      "count": 1
+    }
+  }
+}

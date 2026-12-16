@@ -154,7 +154,7 @@ describe('app-store', () => {
 
       appStore.initFactories(factories)
 
-      expect(factory.inSync).toBe(null)
+      expect(factory.inSync).toBeNull()
       expect(factory.syncState).toBeDefined()
     })
 
@@ -613,7 +613,7 @@ describe('app-store', () => {
           message: 'Unsuccessful load detected, loading previous factory data.',
           type: 'warning',
         })
-        expect(localStorage.getItem('preLoadFactories')).toBe(null)
+        expect(localStorage.getItem('preLoadFactories')).toBeNull()
       })
 
       it('should pick the copy up on the boot load the planner asks for', () => {
@@ -623,7 +623,7 @@ describe('app-store', () => {
 
         expect(appStore.getFactories().map(entry => entry.name)).toEqual(['Recovered'])
         expect(appStore.isLoaded).toBe(true)
-        expect(localStorage.getItem('preLoadFactories')).toBe(null)
+        expect(localStorage.getItem('preLoadFactories')).toBeNull()
       })
 
       it('should drop an unreadable copy and load the plan asked for', async () => {
@@ -634,7 +634,7 @@ describe('app-store', () => {
 
         expect(appStore.getFactories().map(entry => entry.name)).toEqual(['Foo'])
         expect(appStore.isLoaded).toBe(true)
-        expect(localStorage.getItem('preLoadFactories')).toBe(null)
+        expect(localStorage.getItem('preLoadFactories')).toBeNull()
       })
     })
 

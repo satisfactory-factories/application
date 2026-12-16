@@ -52,7 +52,7 @@ describe('inputs', () => {
         addInputToFactory(mockDependantFactory, input)
       }).not.toThrow()
 
-      expect(mockDependantFactory.inputs.length).toBe(1)
+      expect(mockDependantFactory.inputs).toHaveLength(1)
 
       expect(mockDependantFactory.inputs[0].outputPart).toBe('IronIngot')
     })
@@ -361,14 +361,14 @@ describe('inputs', () => {
 
   describe('isImportRedundant', () => {
     it('should return null if the input does not exist', () => {
-      expect(isImportRedundant(0, mockFactory)).toBe(null)
+      expect(isImportRedundant(0, mockFactory)).toBeNull()
     })
     it('should return null if the input amount is set to 0', () => {
       mockFactory.inputs[0] = {
         amount: 0,
         outputPart: 'foo',
       } as any
-      expect(isImportRedundant(0, mockFactory)).toBe(null)
+      expect(isImportRedundant(0, mockFactory)).toBeNull()
     })
     it('should return null if the input output part does not exist', () => {
       mockFactory.inputs[0] = {
@@ -376,7 +376,7 @@ describe('inputs', () => {
         outputPart: null,
         amount: 123,
       }
-      expect(isImportRedundant(0, mockFactory)).toBe(null)
+      expect(isImportRedundant(0, mockFactory)).toBeNull()
     })
     it('should return null if the part data does not exist', () => {
       mockFactory.inputs[0] = {
@@ -385,7 +385,7 @@ describe('inputs', () => {
         amount: 123,
       }
       mockFactory.parts = {}
-      expect(isImportRedundant(0, mockFactory)).toBe(null)
+      expect(isImportRedundant(0, mockFactory)).toBeNull()
     })
     it('should return true if there is no requirement for the product', () => {
       mockFactory.inputs[0] = {
@@ -552,7 +552,7 @@ describe('inputs', () => {
 
     it('should return undefined if there is no outputPart', () => {
       ironPlateFac.inputs[0].outputPart = null
-      expect(satisfyImport(0, ironPlateFac)).toBe(null)
+      expect(satisfyImport(0, ironPlateFac)).toBeNull()
     })
 
     it('should satisfy the import amount when there are no other factories', () => {
@@ -645,7 +645,7 @@ describe('inputs', () => {
 
     it('should return null if there is no outputPart', () => {
       ironPlateFac.inputs[0].outputPart = null
-      expect(satisfyImportTarget(0, ironPlateFac)).toBe(null)
+      expect(satisfyImportTarget(0, ironPlateFac)).toBeNull()
     })
 
     it('should report the quantity satisfyImport would set', () => {
@@ -718,12 +718,12 @@ describe('inputs', () => {
     describe('calculateImportCapacity', () => {
       it('should return null if there is no outputPart', () => {
         plateFac.inputs[0].outputPart = null
-        expect(calculateImportCapacity(0, plateFac, ingotFac)).toBe(null)
+        expect(calculateImportCapacity(0, plateFac, ingotFac)).toBeNull()
       })
 
       it('should return null if the provider does not have the part', () => {
         delete ingotFac.parts.IronIngot
-        expect(calculateImportCapacity(0, plateFac, ingotFac)).toBe(null)
+        expect(calculateImportCapacity(0, plateFac, ingotFac)).toBeNull()
       })
 
       it('should report everything the provider makes when nothing else claims it', () => {
@@ -840,7 +840,7 @@ describe('inputs', () => {
     describe('calculateImportShare', () => {
       it('should return null while the row has no item', () => {
         plateFac.inputs[0].outputPart = null
-        expect(calculateImportShare(0, plateFac, ingotFac)).toBe(null)
+        expect(calculateImportShare(0, plateFac, ingotFac)).toBeNull()
       })
 
       it('should show the row overdrawing a provider nobody else uses', () => {
@@ -903,7 +903,7 @@ describe('inputs', () => {
     describe('trimImportToCapacity', () => {
       it('should return null if there is no outputPart', () => {
         plateFac.inputs[0].outputPart = null
-        expect(trimImportToCapacity(0, plateFac, ingotFac)).toBe(null)
+        expect(trimImportToCapacity(0, plateFac, ingotFac)).toBeNull()
       })
 
       it('should trim the import down to what the provider can spare', () => {
@@ -956,7 +956,7 @@ describe('inputs', () => {
 
         it('should return null while the row is still being filled in', () => {
           plateFac.inputs[0].outputPart = null
-          expect(satisfyImportToCapacityTarget(0, plateFac, ingotFac)).toBe(null)
+          expect(satisfyImportToCapacityTarget(0, plateFac, ingotFac)).toBeNull()
         })
       })
 
@@ -1041,7 +1041,7 @@ describe('inputs', () => {
         it('should return null and leave the row alone if there is no target', () => {
           plateFac.inputs[0].outputPart = null
 
-          expect(satisfyImportToCapacity(0, plateFac, ingotFac)).toBe(null)
+          expect(satisfyImportToCapacity(0, plateFac, ingotFac)).toBeNull()
           expect(plateFac.inputs[0].amount).toBe(50)
         })
       })
@@ -1065,7 +1065,7 @@ describe('inputs', () => {
       const input = ironPlateFac.inputs[0]
       deleteInputPair(ironPlateFac, input, factories, gameData)
 
-      expect(ironPlateFac.inputs.length).toBe(0)
+      expect(ironPlateFac.inputs).toHaveLength(0)
     })
 
     // GH #373
@@ -1135,7 +1135,7 @@ describe('inputs', () => {
 
       deleteInputPair(ironPlateFac, ironPlateFac.inputs[2], factories, gameData)
 
-      expect(ironPlateFac.inputs.length).toBe(2)
+      expect(ironPlateFac.inputs).toHaveLength(2)
       expect(ironPlateFac.inputs[0].outputPart).toBe('IronIngot')
     })
 
@@ -1143,7 +1143,7 @@ describe('inputs', () => {
       addInputToFactory(ironPlateFac, { factoryId: null, outputPart: null, amount: 0 })
 
       expect(() => deleteInputPair(ironPlateFac, ironPlateFac.inputs[1], factories, gameData)).not.toThrow()
-      expect(ironPlateFac.inputs.length).toBe(1)
+      expect(ironPlateFac.inputs).toHaveLength(1)
     })
 
     it('should do nothing when the input has already been removed', () => {
@@ -1151,7 +1151,7 @@ describe('inputs', () => {
       deleteInputPair(ironPlateFac, input, factories, gameData)
 
       expect(() => deleteInputPair(ironPlateFac, input, factories, gameData)).not.toThrow()
-      expect(ironPlateFac.inputs.length).toBe(0)
+      expect(ironPlateFac.inputs).toHaveLength(0)
     })
   })
 
@@ -1201,9 +1201,9 @@ describe('inputs', () => {
     })
 
     it('should give half-configured rows no id, so they cannot collide', () => {
-      expect(importRowId(2, null, 'IronIngot')).toBe(null)
-      expect(importRowId(2, 1, null)).toBe(null)
-      expect(importRowId(2, null, null)).toBe(null)
+      expect(importRowId(2, null, 'IronIngot')).toBeNull()
+      expect(importRowId(2, 1, null)).toBeNull()
+      expect(importRowId(2, null, null)).toBeNull()
     })
   })
 

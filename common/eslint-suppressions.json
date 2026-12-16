@@ -1,0 +1,18 @@
+{
+  "src/testing/schema-walk.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/text-rules.ts": {
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "sonarjs/regex-complexity": {
+      "count": 2
+    },
+    "sonarjs/super-linear-regex": {
+      "count": 2
+    }
+  }
+}

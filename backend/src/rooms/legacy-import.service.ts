@@ -24,6 +24,7 @@ export const LEGACY_ROOM_NAME = 'Restored from old cloud sync'
  * `legacyImportRoomId` stamp never got written. Idempotence without a marker.
  */
 export const legacyImportRoomId = (userId: string): string => {
+  // eslint-disable-next-line sonarjs/hashing -- RFC 4122 defines v5 UUIDs over SHA-1; nothing secret is hashed.
   const bytes = createHash('sha1').update(`sf-legacy-import:${userId}`).digest().subarray(0, 16)
   bytes[6] = (bytes[6] & 0x0f) | 0x50
   bytes[8] = (bytes[8] & 0x3f) | 0x80

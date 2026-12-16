@@ -124,6 +124,9 @@ const processRegistry = (): Registry => {
   return processMetrics
 }
 
+// Labels every per-room gauge carries.
+type RoomLabel = 'room_id' | 'name' | 'owner'
+
 /**
  * Everything `GET /metrics` serves.
  *
@@ -159,13 +162,13 @@ export class MetricsService {
   private readonly newAccounts: Gauge<'window'>
   private readonly signedInAccounts: Gauge<'window'>
   private readonly signInsTotal: Gauge<string>
-  private readonly roomFactories: Gauge<'room_id' | 'name' | 'owner'>
-  private readonly roomCollaborators: Gauge<'room_id' | 'name' | 'owner'>
-  private readonly roomEdits: Gauge<'room_id' | 'name' | 'owner'>
+  private readonly roomFactories: Gauge<RoomLabel>
+  private readonly roomCollaborators: Gauge<RoomLabel>
+  private readonly roomEdits: Gauge<RoomLabel>
   private readonly roomFeaturePlans: Gauge<'feature'>
   private readonly roomFeatureFactories: Gauge<'feature'>
   private readonly userEdits: Gauge<'username'>
-  private readonly roomEditsWindow: Gauge<'window' | 'room_id' | 'name' | 'owner'>
+  private readonly roomEditsWindow: Gauge<'window' | RoomLabel>
   private readonly userEditsWindow: Gauge<'window' | 'username'>
   private readonly userFactories: Gauge<'username'>
   private readonly userRooms: Gauge<'username'>

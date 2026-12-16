@@ -66,7 +66,7 @@ describe('TDD: BG-I-E-PROD: Item Editing', () => {
       expect(product.id).toBe('CopperIngot')
       expect(product.recipe).toBe('IngotCopper')
       // Building groups should have been reset to 1
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroups[0].buildingCount).toBe(1)
     })
   })
@@ -118,7 +118,7 @@ describe('TDD: BG-I-E-PROD: Item Editing', () => {
       beforeEach(async () => {
         // Add a second building group
         await addBuildingGroupButton.trigger('click')
-        expect(product.buildingGroups.length).toBe(2)
+        expect(product.buildingGroups).toHaveLength(2)
         // Set sync back to ON
         product.buildingGroupItemSync = true
         // Set amount back to 120 (4 buildings) then back to 60 (2 buildings) to force rebalance
@@ -156,7 +156,7 @@ describe('TDD: BG-I-E-PROD: Item Editing', () => {
     test('BG-I-E-PROD-2: Editing the product recipe recreates the building group @ 1 building', async () => {
       product.buildingGroupItemSync = true
       // Before: IngotIron makes 30/min, so 60/min needs 2 buildings.
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroups[0].buildingCount).toBe(2)
 
       // The second VAutocomplete is the recipe selector.
@@ -168,7 +168,7 @@ describe('TDD: BG-I-E-PROD: Item Editing', () => {
 
       expect(product.recipe).toBe('Alternate_IronIngot_Leached')
       // A single group is recreated, and it holds exactly one (underclocked) building.
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(product.buildingGroups[0].buildingCount).toBe(1)
       // The recreated group is consistent with the item, so no imbalance is flagged.
       expect(product.buildingGroupsHaveProblem).toBe(false)
@@ -247,7 +247,7 @@ describe('TDD: BG-I-E-PROD: Item Editing', () => {
       describe('Multiple groups', () => {
         beforeEach(async () => {
           await addBuildingGroupButton.trigger('click')
-          expect(product.buildingGroups.length).toBe(2)
+          expect(product.buildingGroups).toHaveLength(2)
           // Adding a group disables sync, turn it back on to force rebalancing.
           product.buildingGroupItemSync = true
         })

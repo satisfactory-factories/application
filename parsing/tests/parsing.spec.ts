@@ -20,7 +20,7 @@ describe('common', () => {
 
     describe('parsing tests', () => {
         test('parts should be of expected length', async () => {
-            expect(Object.keys(results.items.parts).length).toBe(157);
+            expect(Object.keys(results.items.parts)).toHaveLength(157);
         })
         test('raw resources should be of expected length', async () => {
             //debugging code to print out all raw resources for verification
@@ -30,7 +30,7 @@ describe('common', () => {
             //     rawString +=`Key: ${key}, Name: ${rawResource.name}, Limit: ${rawResource.limit} \n`;
             // });
             // console.log(rawString)
-            expect(Object.keys(results.items.rawResources).length).toBe(24);
+            expect(Object.keys(results.items.rawResources)).toHaveLength(24);
             expect(results.items.rawResources["Coal"].name).toBe('Coal');
             expect(results.items.rawResources["Coal"].limit).toBe(42300);
             expect(results.items.rawResources["Crystal"].name).toBe('Blue Power Slug');
@@ -61,12 +61,12 @@ describe('common', () => {
         })
 
         test('recipe length should be correct', () => {
-            expect(results.recipes.length).toBe(306);
+            expect(results.recipes).toHaveLength(306);
         })
 
 
         test('buildings should generate correct data', () => {
-            expect(Object.keys(results.buildings).length).toBe(24);
+            expect(Object.keys(results.buildings)).toHaveLength(24);
             expect(results.buildings).toStrictEqual({
                 assemblermk1: 15,
                 blender: 75,
@@ -255,7 +255,7 @@ describe('common', () => {
             const converterRaw = results.recipes.filter((recipe: ParserRecipe) =>
                 recipe.building.name === 'converter' && rawResources.has(recipe.products[0].part));
 
-            expect(converterRaw.length).toBe(17);
+            expect(converterRaw).toHaveLength(17);
             converterRaw.forEach((recipe: ParserRecipe) => {
                 expect(recipe.displayName).toContain('(Convert: ');
             });
@@ -290,7 +290,7 @@ describe('common', () => {
             const nitrogenExtraction = results.recipes.filter((recipe: ParserRecipe) =>
                 recipe.extraction && recipe.products[0].part === 'NitrogenGas');
 
-            expect(nitrogenExtraction.length).toBe(1);
+            expect(nitrogenExtraction).toHaveLength(1);
             expect(nitrogenExtraction[0].id).toBe('Extract_NitrogenGas_Well');
         });
 
@@ -332,7 +332,7 @@ describe('common', () => {
                 }
                 if (recipe.products.length === 0) {
                     console.error('ParserRecipe ' + recipe.id + ' has no products');
-                    expect(recipe.products.length).not.toBe(0);
+                    expect(recipe.products).not.toHaveLength(0);
                 }
             }
 
@@ -352,19 +352,19 @@ describe('common', () => {
             if (unknownIngredients && unknownIngredients.length > 0) {
                 console.log('Ingredients missing from both parts and rawResources:', unknownIngredients);
             }
-            expect(missingParts.length).toBe(0);
-            expect(unknownIngredients.length).toBe(0);
+            expect(missingParts).toHaveLength(0);
+            expect(unknownIngredients).toHaveLength(0);
         });
 
         it('validate a recipe with a single ingredient and product (iron plates)', () => {
             const recipe : ParserRecipe = results.recipes.find((item: { id: string; }) => item.id === 'IronPlate');
 
             expect(recipe.displayName).toBe('Iron Plate');
-            expect(recipe.ingredients.length).toBe(1);
+            expect(recipe.ingredients).toHaveLength(1);
             expect(recipe.ingredients[0].part).toBe('IronIngot');
             expect(recipe.ingredients[0].amount).toBe(3);
             expect(recipe.ingredients[0].perMin).toBe(30);
-            expect(recipe.products.length).toBe(1);
+            expect(recipe.products).toHaveLength(1);
             expect(recipe.products[0].part).toBe('IronPlate');
             expect(recipe.products[0].amount).toBe(2);
             expect(recipe.products[0].perMin).toBe(20);
@@ -377,14 +377,14 @@ describe('common', () => {
             const recipe : ParserRecipe = results.recipes.find((item: { id: string; }) => item.id === 'ModularFrame');
 
             expect(recipe.displayName).toBe('Modular Frame');
-            expect(recipe.ingredients.length).toBe(2);
+            expect(recipe.ingredients).toHaveLength(2);
             expect(recipe.ingredients[0].part).toBe('IronPlateReinforced');
             expect(recipe.ingredients[0].amount).toBe(3);
             expect(recipe.ingredients[0].perMin).toBe(3);
             expect(recipe.ingredients[1].part).toBe('IronRod');
             expect(recipe.ingredients[1].amount).toBe(12);
             expect(recipe.ingredients[1].perMin).toBe(12);
-            expect(recipe.products.length).toBe(1);
+            expect(recipe.products).toHaveLength(1);
             expect(recipe.products[0].part).toBe('ModularFrame');
             expect(recipe.products[0].amount).toBe(2);
             expect(recipe.products[0].perMin).toBe(2);
@@ -398,11 +398,11 @@ describe('common', () => {
             const recipe : ParserRecipe = results.recipes.find((item: { id: string; }) => item.id === 'Plastic');
 
             expect(recipe.displayName).toBe('Plastic');
-            expect(recipe.ingredients.length).toBe(1);
+            expect(recipe.ingredients).toHaveLength(1);
             expect(recipe.ingredients[0].part).toBe('LiquidOil');
             expect(recipe.ingredients[0].amount).toBe(3);
             expect(recipe.ingredients[0].perMin).toBe(30);
-            expect(recipe.products.length).toBe(2);
+            expect(recipe.products).toHaveLength(2);
             expect(recipe.products[0].part).toBe('Plastic');
             expect(recipe.products[0].amount).toBe(2);
             expect(recipe.products[0].perMin).toBe(20);
@@ -420,14 +420,14 @@ describe('common', () => {
             const recipe : ParserRecipe = results.recipes.find((item: { id: string; }) => item.id === 'SpaceElevatorPart_9');
 
             expect(recipe.displayName).toBe('Nuclear Pasta');
-            expect(recipe.ingredients.length).toBe(2);
+            expect(recipe.ingredients).toHaveLength(2);
             expect(recipe.ingredients[0].part).toBe('CopperDust');
             expect(recipe.ingredients[0].amount).toBe(200);
             expect(recipe.ingredients[0].perMin).toBe(100);
             expect(recipe.ingredients[1].part).toBe('PressureConversionCube');
             expect(recipe.ingredients[1].amount).toBe(1);
             expect(recipe.ingredients[1].perMin).toBe(0.5);
-            expect(recipe.products.length).toBe(1);
+            expect(recipe.products).toHaveLength(1);
             expect(recipe.products[0].part).toBe('SpaceElevatorPart_9');
             expect(recipe.products[0].amount).toBe(1);
             expect(recipe.products[0].perMin).toBe(0.5);
@@ -443,7 +443,7 @@ describe('common', () => {
             const recipe : ParserRecipe = results.recipes.find((item: { id: string; }) => item.id === 'TemporalProcessor');
 
             expect(recipe.displayName).toBe('Neural-Quantum Processor');
-            expect(recipe.ingredients.length).toBe(4);
+            expect(recipe.ingredients).toHaveLength(4);
             expect(recipe.ingredients[0].part).toBe('TimeCrystal');
             expect(recipe.ingredients[0].amount).toBe(5);
             expect(recipe.ingredients[0].perMin).toBe(15);
@@ -456,7 +456,7 @@ describe('common', () => {
             expect(recipe.ingredients[3].part).toBe('QuantumEnergy');
             expect(recipe.ingredients[3].amount).toBe(25);
             expect(recipe.ingredients[3].perMin).toBe(75);
-            expect(recipe.products.length).toBe(2);
+            expect(recipe.products).toHaveLength(2);
             expect(recipe.products[0].part).toBe('TemporalProcessor');
             expect(recipe.products[0].amount).toBe(1);
             expect(recipe.products[0].perMin).toBe(3);

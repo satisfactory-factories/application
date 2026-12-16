@@ -153,12 +153,12 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
   })
   describe('deletion', () => {
     test('BG-C-D-6: Prevent deletion of a building group when last remaining', async () => {
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
 
       // Attempt to delete only building group available, it should be ignored
       deleteBuildingGroup(product, buildingGroup)
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     test('BG-C-D-6: Prevent deletion of a building group when last remaining via UI', async () => {
@@ -166,35 +166,35 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
 
       const deleteButton = subject.find(`[id="${factory.id}-${buildingGroup.id}-delete"]`)
       const deleteButtonNewGroup = subject.find(`[id="${factory.id}-${product.buildingGroups[1].id}-delete"]`)
-      expect(deleteButton.attributes('disabled')).toBe(undefined)
+      expect(deleteButton.attributes('disabled')).toBeUndefined()
 
       await deleteButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
       expect(deleteButtonNewGroup.attributes('disabled')).toBeDefined()
     })
 
     test('BG-C-D-7: Delete a building group when multiple', async () => {
       addBuildingGroup(product, ItemType.Product, factory)
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
 
       deleteBuildingGroup(product, buildingGroup)
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     test('BG-C-D-7: Delete a building group when multiple via UI', async () => {
       // Add new building groups
       await addBuildingGroupButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
 
       const deleteButton = subject.find(`[id="${factory.id}-${buildingGroup.id}-delete"]`)
       await deleteButton.trigger('click')
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     test('BG-C-D-8: Deleting a product removes it\'s building groups', async () => {
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
 
       // Delete the product
       deleteItem(0, ItemType.Product, factory)
@@ -206,12 +206,12 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
       // Add a second building group
       addBuildingGroup(product, ItemType.Product, factory)
 
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
 
       // Delete the original building group
       deleteBuildingGroup(product, product.buildingGroups[0])
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     test('BG-C-D-8: Deleting a building group removes it from the product via UI', async () => {
@@ -224,7 +224,7 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
       subject = mountProduct(factory)
 
       // Check for existence of both building groups
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
       expect(subject.find(`[id="${factory.id}-${buildingGroup.id}-building-count"]`).exists()).toBe(true)
       expect(subject.find(`[id="${factory.id}-${buildingGroup2.id}-building-count"]`).exists()).toBe(true)
 
@@ -235,7 +235,7 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
       expect(subject.find(`[id="${factory.id}-${buildingGroup.id}-building-count"]`).exists()).toBe(false)
       expect(subject.find(`[id="${factory.id}-${buildingGroup2.id}-building-count"]`).exists()).toBe(true)
 
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
     })
 
     test('BG-C-D-9: Deleting a building group causes a building group imbalance via UI', async () => {
@@ -274,16 +274,16 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
     test('BG-C-D-10: Deletion of building groups to 1 remaining disables the delete group button', async () => {
       // Add a second building group
       await addBuildingGroupButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
 
       const deleteButton = subject.find(`[id="${factory.id}-${product.buildingGroups[0].id}-delete"]`)
       let deleteButton2 = subject.find(`[id="${factory.id}-${product.buildingGroups[1].id}-delete"]`)
-      expect(deleteButton.attributes('disabled')).toBe(undefined)
-      expect(deleteButton2.attributes('disabled')).toBe(undefined)
+      expect(deleteButton.attributes('disabled')).toBeUndefined()
+      expect(deleteButton2.attributes('disabled')).toBeUndefined()
 
       // Delete one
       await deleteButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
 
       // Now the remaining one should be disabled
       deleteButton2 = subject.find(`[id="${factory.id}-${product.buildingGroups[0].id}-delete"]`)
@@ -293,15 +293,15 @@ describe('TDD: BG-C-D: Building Groups: Creation and Deletion', () => {
     test('BG-C-D-11: Deletion of building groups to 1 remaining disables the evenly balance button', async () => {
       // Add a second building group
       await addBuildingGroupButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
 
       const balanceButton = subject.find(`[id="${factory.id}-${product.id}-evenly-balance"]`)
-      expect(balanceButton.attributes('disabled')).toBe(undefined)
+      expect(balanceButton.attributes('disabled')).toBeUndefined()
 
       // Delete one
       const deleteButton = subject.find(`[id="${factory.id}-${product.buildingGroups[0].id}-delete"]`)
       await deleteButton.trigger('click')
-      expect(product.buildingGroups.length).toBe(1)
+      expect(product.buildingGroups).toHaveLength(1)
 
       // Balance button should be disabled
       expect(balanceButton.attributes('disabled')).toBeDefined()

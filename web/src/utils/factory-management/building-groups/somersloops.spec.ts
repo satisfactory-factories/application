@@ -446,7 +446,7 @@ describe('somersloops in factory calculations', () => {
 
       // Remaining 2 effective buildings, new group has no sloops => 2 physical @ 100%
       const newGroup = product.buildingGroups[1]
-      expect(product.buildingGroups.length).toBe(2)
+      expect(product.buildingGroups).toHaveLength(2)
       expect(newGroup.buildingCount).toBe(2)
       expect(newGroup.overclockPercent).toBe(100)
     })
@@ -614,7 +614,7 @@ describe('converter spot check (Iron Ore from Limestone)', () => {
     calculateFactories(factories, gameData, { origin: 'buildingGroup', useBuildingGroupBuildings: true })
 
     // Still ONE converter at ~223.33% — NOT re-solved into 3 converters at 75%.
-    expect(product.buildingGroups.length).toBe(1)
+    expect(product.buildingGroups).toHaveLength(1)
     expect(group.buildingCount).toBe(1)
     expect(group.overclockPercent).toBeGreaterThan(200)
     expect(group.overclockPercent).toBeLessThanOrEqual(250)

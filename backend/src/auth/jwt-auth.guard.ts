@@ -47,6 +47,7 @@ export class OptionalJwtAuthGuard implements CanActivate {
     private readonly accounts: AccountTokenService,
   ) {}
 
+  // eslint-disable-next-line sonarjs/no-invariant-returns -- it only attaches the account; it never refuses.
   async canActivate (context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>()
     const token = request.header('Authorization')?.replace('Bearer ', '')

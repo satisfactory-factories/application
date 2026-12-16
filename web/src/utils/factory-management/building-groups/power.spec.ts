@@ -47,8 +47,8 @@ describe('buildingGroupsPower', async () => {
 
     productBuildingGroups = product.buildingGroups
     powerBuildingGroups = powerProducer.buildingGroups
-    expect(productBuildingGroups.length).toBe(0)
-    expect(productBuildingGroups.length).toBe(0)
+    expect(productBuildingGroups).toHaveLength(0)
+    expect(productBuildingGroups).toHaveLength(0)
   })
 
   // Basic testing of addPowerProducerBuildingGroup is also done by ./common.spec.ts
@@ -57,14 +57,14 @@ describe('buildingGroupsPower', async () => {
     it('should add a new group to the power producer with the correct building count', () => {
       addPowerProducerBuildingGroup(powerProducer, mockFactory)
 
-      expect(powerBuildingGroups.length).toBe(1)
+      expect(powerBuildingGroups).toHaveLength(1)
       expect(powerBuildingGroups[0].buildingCount).toBe(4)
     })
 
     it('should add a new group to the power producer with 1 building when not matching buildings', () => {
       addPowerProducerBuildingGroup(powerProducer, mockFactory, false)
 
-      expect(powerBuildingGroups.length).toBe(1)
+      expect(powerBuildingGroups).toHaveLength(1)
       expect(powerBuildingGroups[0].buildingCount).toBe(1)
     })
 

@@ -3053,7 +3053,7 @@ describe('room-sync-store', () => {
 
       expect(tab.powerTarget, 'a diff built on a baseline this client never held').toBe(0)
       expect(store.rooms[ROOM].revision).toBe(4)
-      expect(joinsOf().length).toBe(before + 1)
+      expect(joinsOf()).toHaveLength(before + 1)
       expect(joinsOf().at(-1)).toEqual({ type: 'join', roomId: ROOM })
     })
 
@@ -3080,7 +3080,7 @@ describe('room-sync-store', () => {
       receive({ type: 'error', code: 'internal_error', message: 'boom', roomId: ROOM })
 
       expect(store.rooms[ROOM].hasPendingOp).toBe(false)
-      expect(joinsOf().length).toBe(before + 1)
+      expect(joinsOf()).toHaveLength(before + 1)
       expect(joinsOf().at(-1)).toEqual({ type: 'join', roomId: ROOM })
     })
 
@@ -3090,7 +3090,7 @@ describe('room-sync-store', () => {
 
       receive({ type: 'error', code: 'not_joined', message: 'Join the room before sending ops.' })
 
-      expect(joinsOf().length).toBe(before + 1)
+      expect(joinsOf()).toHaveLength(before + 1)
       expect(joinsOf().at(-1)).toEqual({ type: 'join', roomId: ROOM })
     })
 
@@ -3162,7 +3162,7 @@ describe('room-sync-store', () => {
       const joins = joinsOf().length
 
       expect(store.probeRevision(ROOM)).toBe(true)
-      expect(joinsOf().length).toBe(joins + 1)
+      expect(joinsOf()).toHaveLength(joins + 1)
       expect(joinsOf().at(-1)).toMatchObject({ roomId: ROOM, lastRevision: 3 })
 
       // The reply carries an edit this client never received.
@@ -3183,7 +3183,7 @@ describe('room-sync-store', () => {
       const joins = joinsOf().length
 
       expect(store.probeRevision(ROOM)).toBe(false)
-      expect(joinsOf().length).toBe(joins)
+      expect(joinsOf()).toHaveLength(joins)
     })
 
     it('stays quiet in offline mode', () => {
@@ -3192,7 +3192,7 @@ describe('room-sync-store', () => {
       const joins = joinsOf().length
 
       expect(store.probeRevision(ROOM)).toBe(false)
-      expect(joinsOf().length).toBe(joins)
+      expect(joinsOf()).toHaveLength(joins)
     })
 
     it('fires from the interval without being asked', () => {
@@ -3217,7 +3217,7 @@ describe('room-sync-store', () => {
 
       vi.advanceTimersByTime(REVISION_PROBE_MS)
 
-      expect(joinsOf().length).toBe(joins + 1)
+      expect(joinsOf()).toHaveLength(joins + 1)
       expect(joinsOf().at(-1)).toMatchObject({ roomId: ROOM, lastRevision: 3 })
     })
   })

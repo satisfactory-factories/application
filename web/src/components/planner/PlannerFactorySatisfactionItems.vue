@@ -146,7 +146,7 @@
                   size="small"
                   @click="doFixProduct(partId.toString(), factory)"
                 >
-                  <i class="fas fa-wrench" /><span class="ml-1">Fix Product</span>
+                  <i class="fas fa-wrench" /><span class="ml-1">{{ isChainPart(partId.toString(), factory) ? 'Fix Chain' : 'Fix Product' }}</span>
                 </v-btn>
                 <v-btn
                   v-if="showSatisfactionItemButton(factory, partId.toString(), 'correctManually')"
@@ -671,6 +671,7 @@
     PartMetrics,
   } from '@/interfaces/planner/FactoryInterface'
   import { addProductToFactory, fixProduct, getProduct } from '@/utils/factory-management/products'
+  import { loopChainPartners } from '@/utils/factory-management/product-loops'
   import { useGameDataStore } from '@/stores/game-data-store'
   import { getPartExportRequests } from '@/utils/factory-management/exports'
   import { getRedistributionSourceNames, isPartRedistributed } from '@/utils/factory-management/redistribution'
@@ -1015,6 +1016,12 @@
       'The figures above are worked out from the planned quantities, so this is what the factory will really have once built.',
       'Balance the Building Groups on the product, or change its Qty to match them.',
     ].join('<br>')
+  }
+
+  // The product is one of several lines feeding each other, so the fix sets the whole chain.
+  const isChainPart = (partId: string, factory: Factory): boolean => {
+    const product = getProduct(factory, partId, true) as FactoryItem | undefined
+    return !!product && loopChainPartners(factory, product).length > 0
   }
 
   const doFixProduct = (partId: string, factory: Factory) => {

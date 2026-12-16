@@ -27,7 +27,7 @@ describe('syncState', () => {
   describe('setSyncState', () => {
     it('factory should be null sync on start', () => {
       mockFactory = newFactory('Iron Ingots')
-      expect(mockFactory.inSync).toBe(null)
+      expect(mockFactory.inSync).toBeNull()
     })
 
     describe('setSyncState checks', () => {
@@ -93,7 +93,7 @@ describe('syncState', () => {
         mockFactory.syncState = {}
 
         calculateSyncState(mockFactory)
-        expect(mockFactory.inSync).toBe(null)
+        expect(mockFactory.inSync).toBeNull()
       })
 
       it('should detect a desynced factory across multiple products', () => {
@@ -298,8 +298,8 @@ describe('syncState', () => {
         // Set sync state
         setSyncState(fuelOnlyFactory)
         expect(fuelOnlyFactory.inSync).toBe(true)
-        expect(fuelOnlyFactory.products.length).toBe(0)
-        expect(fuelOnlyFactory.powerProducers.length).toBe(1)
+        expect(fuelOnlyFactory.products).toHaveLength(0)
+        expect(fuelOnlyFactory.powerProducers).toHaveLength(1)
 
         // Calculate sync state - should remain in sync since power configuration hasn't changed
         calculateSyncState(fuelOnlyFactory)
@@ -316,8 +316,8 @@ describe('syncState', () => {
         emptyFactory.syncStatePower = {}
 
         expect(emptyFactory.inSync).toBe(true)
-        expect(emptyFactory.products.length).toBe(0)
-        expect(emptyFactory.powerProducers.length).toBe(0)
+        expect(emptyFactory.products).toHaveLength(0)
+        expect(emptyFactory.powerProducers).toHaveLength(0)
 
         // Calculate sync state - should go out of sync since factory is truly empty
         calculateSyncState(emptyFactory)
@@ -357,8 +357,8 @@ describe('syncState', () => {
 
         // Step 5: Verify coal power plant remains in sync after the other factory was deleted
         expect(coalPowerPlant.inSync).toBe(true)
-        expect(coalPowerPlant.products.length).toBe(0)
-        expect(coalPowerPlant.powerProducers.length).toBe(1)
+        expect(coalPowerPlant.products).toHaveLength(0)
+        expect(coalPowerPlant.powerProducers).toHaveLength(1)
       })
 
       it('should mark factory as out of sync when a power producer is deleted from a multi-producer factory', () => {
@@ -380,8 +380,8 @@ describe('syncState', () => {
         // Set sync state
         setSyncState(multiPowerFactory)
         expect(multiPowerFactory.inSync).toBe(true)
-        expect(multiPowerFactory.powerProducers.length).toBe(2)
-        expect(Object.keys(multiPowerFactory.syncStatePower).length).toBe(2)
+        expect(multiPowerFactory.powerProducers).toHaveLength(2)
+        expect(Object.keys(multiPowerFactory.syncStatePower)).toHaveLength(2)
 
         // Delete one power producer (simulate user removing it)
         multiPowerFactory.powerProducers = multiPowerFactory.powerProducers.filter(
@@ -391,8 +391,8 @@ describe('syncState', () => {
         // Calculate sync state - should go out of sync due to count mismatch
         calculateSyncState(multiPowerFactory)
         expect(multiPowerFactory.inSync).toBe(false)
-        expect(multiPowerFactory.powerProducers.length).toBe(1)
-        expect(Object.keys(multiPowerFactory.syncStatePower).length).toBe(2) // Still has sync state for deleted producer
+        expect(multiPowerFactory.powerProducers).toHaveLength(1)
+        expect(Object.keys(multiPowerFactory.syncStatePower)).toHaveLength(2) // Still has sync state for deleted producer
       })
     })
   })

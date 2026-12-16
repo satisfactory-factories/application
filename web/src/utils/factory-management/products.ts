@@ -19,6 +19,8 @@ import { syncBuildingGroups } from '@/utils/factory-management/building-groups/c
 import { getSomersloopIngredientFactor } from '@/utils/factory-management/building-groups/somersloops'
 import { formatNumberFully } from '@/utils/numberFormatter'
 import { hasNoDemand } from '@/utils/factory-management/status'
+import { isAmountSatisfied, isSurplusSignificant } from '@/utils/factory-management/parts'
+import { getProductLoop, loopExternalDemand, solveProductLoop } from '@/utils/factory-management/product-loops'
 
 const gameData = await fetchGameData()
 
@@ -236,13 +238,27 @@ export const shouldShowFix = (product: FactoryItem, factory: Factory): string | 
     return null
   }
 
-  // It's in demand but not enough is being produced
-  if (part.amountRemaining < 0) {
+  // It's in demand but not enough is being produced. Judged with the engine's own tolerance, so
+  // a float-rounding hair (-0.00000000000003) does not offer a Satisfy the part has no need of.
+  if (!isAmountSatisfied(part.amountRemaining, part.amountRequired)) {
     return 'deficit'
   }
 
   // If the part does not have a demand, we should show nothing as it could be an end product
   if (part.amountRequired === 0) {
+    return null
+  }
+
+  if (!isSurplusSignificant(part.amountRemaining, part.amountRequired)) {
+    return null
+  }
+
+  // In a ring (Recycled Plastic and Recycled Rubber feeding each other) every line is "in demand",
+  // because the other line eats it. What the ring makes on top of that is its output, the same as
+  // an end product's, unless something outside the ring asks for less than it makes. Trimming it
+  // otherwise would walk the whole ring down to nothing.
+  const loop = getProductLoop(factory, product)
+  if (loop.length > 0 && !isSurplusSignificant(loopExternalDemand(factory, loop, product.id), part.amountRequired)) {
     return null
   }
 
@@ -287,6 +303,13 @@ export const fixProductTarget = (product: FactoryItem, factory: Factory): number
     return null
   }
 
+  // A line in a ring is solved together with the rest of the ring, or Satisfy on one line only
+  // moves the shortage to the next.
+  const loopAmounts = solveProductLoop(factory, product)
+  if (loopAmounts?.has(product)) {
+    return loopAmounts.get(product) as number
+  }
+
   const partData = factory.parts[product.id]
 
   // What is left to make once every other source is counted. #595: imports are one of them —
@@ -314,6 +337,16 @@ export const fixProduct = (product: FactoryItem, factory: Factory): void => {
     const error = `products: fixPart: Part data for "${product.id}" is missing!`
     console.error(error)
     throw new Error(error)
+  }
+
+  // A ring is set as a whole: the same answer fixProductTarget named for this line, plus the
+  // other lines it depends on.
+  const loopAmounts = solveProductLoop(factory, product)
+  if (loopAmounts?.has(product)) {
+    loopAmounts.forEach((amount, line) => {
+      line.amount = amount
+    })
+    return
   }
 
   // Non-null: both throwing guards above have already run.

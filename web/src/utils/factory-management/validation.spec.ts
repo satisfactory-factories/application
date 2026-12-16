@@ -25,7 +25,7 @@ describe('validation', () => {
 
     const repairs = validateFactories([mockFactory], gameData)
 
-    expect(mockFactory.inputs.length).toBe(0)
+    expect(mockFactory.inputs).toHaveLength(0)
     expect(repairs).toHaveLength(1)
     expect(repairs[0].factoryName).toBe('Iron Ingots')
     expect(repairs[0].summary).toContain('can no longer identify')
@@ -61,7 +61,7 @@ describe('validation', () => {
 
     validateFactories([mockFactory, validFactory], gameData)
 
-    expect(mockFactory.inputs.length).toBe(1)
+    expect(mockFactory.inputs).toHaveLength(1)
     expect(mockFactory.inputs[0].factoryId).toBe(validFactory.id)
   })
 

@@ -20,7 +20,7 @@ describe('custom buildings', () => {
     })
 
     it('should extract the expected number of custom buildings', () => {
-        expect(customBuildings.length).toBe(20);
+        expect(customBuildings).toHaveLength(20);
     })
 
     it('should sort them by display name', () => {
@@ -124,7 +124,7 @@ describe('custom buildings', () => {
                 mPowerConsumption: '30.000000',
             };
             const result = getCustomBuildings([{ Classes: [building, building] }], []);
-            expect(result.length).toBe(1);
+            expect(result).toHaveLength(1);
         })
 
         it('should fall back to the normalized name when the game data has no display name', () => {
