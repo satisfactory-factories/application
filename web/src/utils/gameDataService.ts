@@ -45,6 +45,5 @@ export async function fetchGameData (): Promise<DataInterface> {
 }
 
 function cacheData (data: DataInterface) {
-  console.log('gameDataService: cacheData', data)
   gameDataCache = data
 }

@@ -62,7 +62,7 @@ export const useGameDataStore = defineStore('game-data', () => {
 
   const getGameData = (): DataInterface => {
     if (!gameData.value) {
-      loadGameData()
+      loadGameData().catch(error => console.error('gameDataStore: loading game data failed', error))
     }
 
     if (!gameData.value) {

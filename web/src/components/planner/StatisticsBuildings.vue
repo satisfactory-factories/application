@@ -24,9 +24,9 @@
     <v-table v-if="totalBuildingsByType.length > 0" id="stats-buildings" class="stats-table" density="compact">
       <thead>
         <tr>
-          <th>Building</th>
-          <th class="text-right">Total</th>
-          <th>Where</th>
+          <th scope="col">Building</th>
+          <th class="text-right" scope="col">Total</th>
+          <th scope="col">Where</th>
         </tr>
       </thead>
       <tbody>

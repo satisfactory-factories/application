@@ -55,13 +55,25 @@ jobs:
       - id: built
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/setup-buildx-action@v4
+      # Image pulls go through mirror.gcr.io, Google's cache of Docker Hub, which
+      # needs no login. Docker Hub throttles anonymous pulls from GitHub's shared
+      # runner IPs (429, or "authentication required" from auth.docker.io), and a
+      # PR build has no credentials, since a fork has no secrets. The driver image
+      # is BuildKit itself; the inline config makes the Dockerfile's FROM
+      # node:… pulls use the mirror too, and BuildKit falls back to docker.io if
+      # the mirror fails.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: image=mirror.gcr.io/moby/buildkit:buildx-stable-1
+          buildkitd-config-inline: |
+            [registry."docker.io"]
+              mirrors = ["mirror.gcr.io"]
 
-      # Skipped for validation builds: a PR from a fork has no secrets, and a
-      # build that never pushes has no reason to talk to the registry.
+      # Only needed to push. Pulls come from the mirror above, so a validation
+      # build, including one from a fork with no secrets, never logs in.
       - name: Log in to Docker Hub
         if: inputs.push
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -71,7 +83,7 @@ jobs:
       # step would mean loading the image into the local daemon first, which is
       # slower and buys nothing, so the split is in the naming not the mechanism.
       - name: ${{ inputs.push && 'Build and push' || 'Build' }}
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           # The repo root, not backend/ — backend/package.json's `catalog:`
           # specs only resolve when pnpm-workspace.yaml is in the context.

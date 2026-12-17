@@ -24,9 +24,9 @@
     <v-table v-if="allFactoryRawResources.length > 0" id="stats-raw-resources" class="stats-table" density="compact">
       <thead>
         <tr>
-          <th>Resource</th>
-          <th class="text-right">Extracted</th>
-          <th>Extracted by</th>
+          <th scope="col">Resource</th>
+          <th class="text-right" scope="col">Extracted</th>
+          <th scope="col">Extracted by</th>
         </tr>
       </thead>
       <tbody>

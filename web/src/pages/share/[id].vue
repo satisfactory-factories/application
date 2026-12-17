@@ -27,7 +27,7 @@
 
   // On page load, check if there is a share ID in the URL and load the data if there is
   onMounted(() => {
-    loadShareData()
+    loadShareData().catch(error => console.error('share: loading the shared plan failed', error))
   })
 
   const loadShareData = async () => {

@@ -574,7 +574,7 @@
     runDebounced(`${product.id}-bp-${part}`, () => {
       updateProductAmountViaByproduct(product, part, gameData)
       updateFactory(props.factory)
-    })
+    }).catch(error => console.error('Product: debounced update failed', error))
   }
 
   const setProductQtyByRequirement = (product: FactoryItem, part: string) => {
@@ -585,7 +585,7 @@
     runDebounced(`${product.id}-req-${part}`, () => {
       updateProductAmountViaRequirement(product, part)
       updateFactory(props.factory)
-    })
+    }).catch(error => console.error('Product: debounced update failed', error))
   }
 
   const changeBuildingAmount = (product: FactoryItem) => {
@@ -597,7 +597,7 @@
     runDebounced(`${product.id}-buildings`, () => {
       increaseProductQtyViaBuilding(product, props.factory, gameData)
       updateFactory(props.factory)
-    })
+    }).catch(error => console.error('Product: debounced update failed', error))
   }
 
   // The input displays a formatted value (the raw one carries float noise like

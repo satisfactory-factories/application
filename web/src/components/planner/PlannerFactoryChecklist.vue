@@ -97,8 +97,8 @@
             <v-table class="checklist-table" density="compact">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th v-if="showPlanned" class="planned-col">Planned</th>
+                  <th scope="col">Item</th>
+                  <th v-if="showPlanned" class="planned-col" scope="col">Planned</th>
                 </tr>
               </thead>
               <tbody>
@@ -234,9 +234,9 @@
             <v-table class="checklist-table" density="compact">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th v-if="showPlanned" class="planned-col">Planned</th>
-                  <th>From</th>
+                  <th scope="col">Item</th>
+                  <th v-if="showPlanned" class="planned-col" scope="col">Planned</th>
+                  <th scope="col">From</th>
                 </tr>
               </thead>
               <tbody>
@@ -308,8 +308,8 @@
             <v-table class="checklist-table" density="compact">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th>To</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">To</th>
                 </tr>
               </thead>
               <tbody>

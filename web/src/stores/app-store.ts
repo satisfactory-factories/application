@@ -205,7 +205,9 @@ export const useAppStore = defineStore('app', () => {
         return
       }
 
-      prepareLoader(currentFactoryTab.value.factories)
+      prepareLoader(currentFactoryTab.value.factories).catch(() => {
+        // abandonLoad has already logged the failure and released the load.
+      })
     })
   })
 
@@ -1225,7 +1227,9 @@ export const useAppStore = defineStore('app', () => {
 
     // We now need to force a load of the factories, because the tab index may not change, but the factories will have.
     console.log('appStore: removeCurrentTab: Tab removed, preparing loader.')
-    prepareLoader(factoryTabs.value[currentFactoryTabIndex.value].factories)
+    prepareLoader(factoryTabs.value[currentFactoryTabIndex.value].factories).catch(() => {
+      // abandonLoad has already logged the failure and released the load.
+    })
   }
 
   /**
@@ -1244,7 +1248,9 @@ export const useAppStore = defineStore('app', () => {
       currentFactoryTabIndex.value--
     } else if (index === currentFactoryTabIndex.value) {
       currentFactoryTabIndex.value = Math.min(currentFactoryTabIndex.value, factoryTabs.value.length - 1)
-      prepareLoader(factoryTabs.value[currentFactoryTabIndex.value].factories)
+      prepareLoader(factoryTabs.value[currentFactoryTabIndex.value].factories).catch(() => {
+        // abandonLoad has already logged the failure and released the load.
+      })
     }
     schedulePersist()
     return true
@@ -1385,7 +1391,9 @@ export const useAppStore = defineStore('app', () => {
     if (tab) {
       tab.powerTarget = demoPlan.powerTarget
     }
-    prepareLoader(demoPlan.getFactories(), true)
+    prepareLoader(demoPlan.getFactories(), true).catch(() => {
+      // abandonLoad has already logged the failure and released the load.
+    })
   }
 
   isDebugMode.value = debugMode()

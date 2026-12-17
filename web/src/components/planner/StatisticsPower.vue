@@ -57,10 +57,10 @@
       <v-table class="power-table" density="compact">
         <thead>
           <tr>
-            <th>Type</th>
-            <th class="text-right">Average</th>
-            <th class="text-right">Minimum</th>
-            <th class="text-right">Maximum</th>
+            <th scope="col">Type</th>
+            <th class="text-right" scope="col">Average</th>
+            <th class="text-right" scope="col">Minimum</th>
+            <th class="text-right" scope="col">Maximum</th>
           </tr>
         </thead>
         <tbody>
@@ -229,10 +229,10 @@
         <v-table id="stats-power-ghosts" class="power-table ghost-table" density="compact">
           <thead>
             <tr>
-              <th>Factory</th>
-              <th class="text-right">Generated</th>
-              <th class="text-right">Consumed</th>
-              <th class="text-right">Difference</th>
+              <th scope="col">Factory</th>
+              <th class="text-right" scope="col">Generated</th>
+              <th class="text-right" scope="col">Consumed</th>
+              <th class="text-right" scope="col">Difference</th>
             </tr>
           </thead>
           <tbody>
@@ -265,7 +265,7 @@
         <v-table id="stats-power-if-built" class="power-table target-table ghost-table" density="compact">
           <thead>
             <tr>
-              <th colspan="2">If every ghost were built</th>
+              <th colspan="2" scope="col">If every ghost were built</th>
             </tr>
           </thead>
           <tbody>
@@ -329,10 +329,10 @@
   >
     <thead>
       <tr>
-        <th>Factory</th>
-        <th class="text-right">Generated</th>
-        <th class="text-right">Consumed</th>
-        <th class="text-right">Difference</th>
+        <th scope="col">Factory</th>
+        <th class="text-right" scope="col">Generated</th>
+        <th class="text-right" scope="col">Consumed</th>
+        <th class="text-right" scope="col">Difference</th>
       </tr>
     </thead>
     <tbody>

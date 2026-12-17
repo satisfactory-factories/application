@@ -129,7 +129,9 @@
     const factories = demoPlan.getFactories()
     markPlanReplaced(getFactories(), factories)
 
-    prepareLoader(factories, true)
+    prepareLoader(factories, true).catch(() => {
+      // abandonLoad has already logged the failure and released the load.
+    })
   }
 
   if (introShow.value) {

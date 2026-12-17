@@ -507,11 +507,11 @@
   const PREVIEW_DEBOUNCE_MS = 750
 
   const debouncePreviewAmount = () =>
-    runDebounced('preview-amount', rebuildPreview, PREVIEW_DEBOUNCE_MS)
+    runDebounced('preview-amount', rebuildPreview, PREVIEW_DEBOUNCE_MS).catch(error => console.error('OptionsDialog: debounced update failed', error))
   const debouncePreviewGroup = (field: 'buildings' | 'clock') =>
-    runDebounced(`preview-${field}`, refreshPreview, PREVIEW_DEBOUNCE_MS)
+    runDebounced(`preview-${field}`, refreshPreview, PREVIEW_DEBOUNCE_MS).catch(error => console.error('OptionsDialog: debounced update failed', error))
   const debouncePreviewOutput = (value: number) =>
-    runDebounced('preview-output', () => solvePreviewFromOutput(value), PREVIEW_DEBOUNCE_MS)
+    runDebounced('preview-output', () => solvePreviewFromOutput(value), PREVIEW_DEBOUNCE_MS).catch(error => console.error('OptionsDialog: debounced update failed', error))
 
   const previewRequiredBuildings = computed(() => previewCommittedAmount.value / PREVIEW_RATE)
 

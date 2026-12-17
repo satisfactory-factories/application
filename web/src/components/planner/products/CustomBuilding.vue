@@ -196,7 +196,7 @@
 
     runDebounced(customBuilding.id, () => {
       updateFactory(factory)
-    })
+    }).catch(error => console.error('CustomBuilding: debounced update failed', error))
   }
 
   const updateCustomBuildingOrder = (direction: 'up' | 'down', customBuilding: FactoryCustomBuilding) => {

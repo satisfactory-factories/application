@@ -14,20 +14,20 @@
     <v-table v-if="factory.inputs.length" class="imports-table sub-card border-md rounded mb-2">
       <thead>
         <tr>
-          <th class="item-col text-h6">
+          <th class="item-col text-h6" scope="col">
             <i class="fas fa-box" /><span class="ml-2">Item</span>
           </th>
-          <th class="from-col text-h6">
+          <th class="from-col text-h6" scope="col">
             <i class="fas fa-industry" /><span class="ml-2">From</span>
           </th>
-          <th class="qty-col text-h6">
+          <th class="qty-col text-h6" scope="col">
             <i class="fas fa-tachometer-alt" /><span class="ml-2">Qty /min</span>
           </th>
-          <th class="share-col text-h6">
+          <th class="share-col text-h6" scope="col">
             <i class="fas fa-chart-pie" /><span class="ml-2">Share of supply</span>
           </th>
-          <th class="fix-col" />
-          <th class="delete-col" />
+          <th class="fix-col" scope="col" />
+          <th class="delete-col" scope="col" />
         </tr>
       </thead>
       <tbody>
@@ -517,7 +517,7 @@
       if (input.factoryId) {
         updateFactory(findFactory(input.factoryId))
       }
-    })
+    }).catch(error => console.error('Imports: debounced update failed', error))
   }
 
   const updateFactories = (factory: Factory, input: FactoryInput) => {
