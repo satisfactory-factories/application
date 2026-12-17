@@ -157,7 +157,7 @@
       markFactoryEdited(factory)
       calculateFactories(appStore.getFactories(), gameDataStore.getGameData())
       eventBus.emit('toast', { message: `Added "${props.recipe.displayName}" to ${factory.name}!` })
-    })
+    }).catch(error => console.error('AddToPlannerDialog: add to planner failed', error))
   }
 
   const addToNewFactory = () => {
@@ -169,7 +169,7 @@
       if (!appStore.addFactory(factory)) return
       calculateFactories(appStore.getFactories(), gameDataStore.getGameData())
       eventBus.emit('toast', { message: `Created "${factory.name}" with "${props.recipe.displayName}"!` })
-    })
+    }).catch(error => console.error('AddToPlannerDialog: add to planner failed', error))
   }
 
   const goToPlanner = () => {

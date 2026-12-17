@@ -124,9 +124,9 @@
             </colgroup>
             <thead>
               <tr>
-                <th class="text-left">Part</th>
-                <th class="text-right">Quantity</th>
-                <th class="text-left">Used In</th>
+                <th class="text-left" scope="col">Part</th>
+                <th class="text-right" scope="col">Quantity</th>
+                <th class="text-left" scope="col">Used In</th>
               </tr>
             </thead>
             <tbody>

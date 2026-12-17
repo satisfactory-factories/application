@@ -542,7 +542,7 @@
         producer.buildingAmount = 0
       }
       updateFactory(factory)
-    })
+    }).catch(error => console.error('PowerProducer: debounced update failed', error))
   }
 
   const updatePowerProducerOrder = (direction: 'up' | 'down', producer: FactoryPowerProducer) => {

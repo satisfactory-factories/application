@@ -530,7 +530,7 @@
         forceRebalance: false,
         origin: 'buildingGroup',
       })
-    })
+    }).catch(error => console.error('BuildingGroup: debounced update failed', error))
   }
 
   const groupPowerShards = computed(() => getGroupPowerShards(props.group))
@@ -613,7 +613,7 @@
         forceRebalance: false,
         origin: 'buildingGroup',
       })
-    })
+    }).catch(error => console.error('BuildingGroup: debounced update failed', error))
   }
   const purityMultiplier = computed(() => PURITY_MULTIPLIERS[groupPurity.value])
   const extractorOptions = computed(() =>
@@ -641,7 +641,7 @@
     runDebounced(`group-${group.id}-buildings`, () => {
       resyncGroupSetting(props.item, props.type, props.factory)
       updateFactory(props.factory)
-    })
+    }).catch(error => console.error('BuildingGroup: debounced update failed', error))
   }
 
   const updateGroupExtractor = (group: BuildingGroup, building: string) => {
@@ -686,7 +686,7 @@
         forceRebalance: false,
         origin: 'buildingGroup',
       })
-    })
+    }).catch(error => console.error('BuildingGroup: debounced update failed', error))
   }
 
   const updateGroupOverclockDebounce = (group: BuildingGroup) => {

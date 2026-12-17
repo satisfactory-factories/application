@@ -332,7 +332,9 @@
     // the structural inference cannot see as a change at all.
     markPlanReplaced(getFactories(), factories)
 
-    prepareLoader(factories, true)
+    prepareLoader(factories, true).catch(() => {
+      // abandonLoad has already logged the failure and released the load.
+    })
     dialog.value = false
   }
 </script>

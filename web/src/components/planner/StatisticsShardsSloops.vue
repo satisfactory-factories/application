@@ -68,8 +68,8 @@
           <v-table v-if="hasRows(section)" class="usage-table" density="compact">
             <thead>
               <tr>
-                <th>Factory</th>
-                <th class="text-right">Amount</th>
+                <th scope="col">Factory</th>
+                <th class="text-right" scope="col">Amount</th>
               </tr>
             </thead>
             <tbody>

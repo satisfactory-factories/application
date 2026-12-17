@@ -85,7 +85,7 @@ export class PerClientThrottlerStorage implements ThrottlerStorage, OnApplicatio
 
   onApplicationShutdown(): void {
     for (const client of this.clients.values()) {
-      for (const timers of client.timers.values()) timers.forEach(clearTimeout)
+      for (const timers of client.timers.values()) timers.forEach(timer => clearTimeout(timer))
       client.timers.clear()
     }
     this.clients.clear()

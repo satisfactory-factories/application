@@ -45,9 +45,9 @@
       <v-table class="wizard-table" density="compact">
         <thead>
           <tr>
-            <th>Resource</th>
-            <th class="text-right">Short by</th>
-            <th v-for="choice in columns" :key="choice" class="text-center choice-heading">
+            <th scope="col">Resource</th>
+            <th class="text-right" scope="col">Short by</th>
+            <th v-for="choice in columns" :key="choice" class="text-center choice-heading" scope="col">
               {{ choiceLabels[choice] }}
             </th>
           </tr>
@@ -183,10 +183,10 @@
       <v-table class="wizard-table review-table" density="compact">
         <thead>
           <tr>
-            <th>Item</th>
-            <th class="text-right">Produced</th>
-            <th>Imports from</th>
-            <th>Exports to</th>
+            <th scope="col">Item</th>
+            <th class="text-right" scope="col">Produced</th>
+            <th scope="col">Imports from</th>
+            <th scope="col">Exports to</th>
           </tr>
         </thead>
         <tbody

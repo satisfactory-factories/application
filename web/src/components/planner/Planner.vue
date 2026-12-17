@@ -941,7 +941,7 @@
     if (!ids.length) return
 
     const topOf = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity
-    const anchorId = ids.reduce((highest, id) => topOf(id) < topOf(highest) ? id : highest)
+    const anchorId = ids.reduce((highest, id) => topOf(id) < topOf(highest) ? id : highest, ids[0])
 
     // Corrections snap instantly - re-running the smooth animation would chase a moving target.
     document.getElementById(anchorId)!.scrollIntoView({

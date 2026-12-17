@@ -78,12 +78,12 @@
     >
       <thead>
         <tr>
-          <th>Product</th>
-          <th class="text-right">Net</th>
+          <th scope="col">Product</th>
+          <th class="text-right" scope="col">Net</th>
           <!-- Not "surplus": a chip carries what its factory PRODUCES of the item, or what it is
                short of, so the chips need not sum to Net. `no-margin` is an !important rule that
                beats ml-2, so the gap comes from the container. -->
-          <th class="d-flex align-center ga-2">
+          <th class="d-flex align-center ga-2" scope="col">
             Breakdown
             <v-chip class="sf-chip grey x-small no-margin" variant="tonal">produced, or short by</v-chip>
           </th>
